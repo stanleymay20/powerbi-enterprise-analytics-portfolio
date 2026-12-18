@@ -1,0 +1,258 @@
+{
+  "name": "Enterprise",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "DimLoad",
+        "columns": [
+          {
+            "name": "LoadKey",
+            "dataType": "int64",
+            "sourceColumn": "LoadKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "LoadType",
+            "dataType": "string",
+            "sourceColumn": "LoadType",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimLoad",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimLoad.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"LoadKey\", Int64.Type}, {\"LoadType\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimDate.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"Year\", Int64.Type}, {\"MonthNo\", Int64.Type}, {\"Month\", type text}, {\"YearMonth\", type text}, {\"Quarter\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Table.TransformColumns(Typed, {{\"Date\", each if _ = null then null else Date.From(DateTime.FromText(_, [Format=\"yyyy-MM-ddTHH:mm:ss\", Culture=\"en-US\"])), type date}})",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "FactEnergy",
+        "columns": [
+          {
+            "name": "IntervalID",
+            "dataType": "int64",
+            "sourceColumn": "IntervalID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "TimestampStart",
+            "dataType": "dateTime",
+            "sourceColumn": "TimestampStart",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm:ss"
+          },
+          {
+            "name": "Hour",
+            "dataType": "int64",
+            "sourceColumn": "Hour",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DayType",
+            "dataType": "string",
+            "sourceColumn": "DayType",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EnergyKWh",
+            "dataType": "double",
+            "sourceColumn": "EnergyKWh",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AverageDemandKW",
+            "dataType": "double",
+            "sourceColumn": "AverageDemandKW",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LaggingPFPercent",
+            "dataType": "double",
+            "sourceColumn": "LaggingPFPercent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LoadKey",
+            "dataType": "int64",
+            "sourceColumn": "LoadKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactEnergy",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"FactEnergy.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"IntervalID\", Int64.Type}, {\"TimestampStart\", type datetime}, {\"Hour\", Int64.Type}, {\"DayType\", type text}, {\"EnergyKWh\", type number}, {\"AverageDemandKW\", type number}, {\"LaggingPFPercent\", type number}, {\"LoadKey\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Table.TransformColumns(Typed, {{\"Date\", each if _ = null then null else Date.From(DateTime.FromText(_, [Format=\"yyyy-MM-ddTHH:mm:ss\", Culture=\"en-US\"])), type date}})",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Energy kWh",
+            "expression": "SUM(FactEnergy[EnergyKWh])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Peak interval-average demand kW",
+            "expression": "MAX(FactEnergy[AverageDemandKW])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Mean interval-average demand kW",
+            "expression": "AVERAGE(FactEnergy[AverageDemandKW])",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Intervals with lagging PF below 90%",
+            "expression": "CALCULATE(COUNTROWS(FactEnergy),FactEnergy[LaggingPFPercent]<90)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Interval count",
+            "expression": "COUNTROWS(FactEnergy)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Low PF interval share",
+            "expression": "DIVIDE([Intervals with lagging PF below 90%],[Interval count])",
+            "formatString": "0.0%"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "935998c84489c98b5a30",
+        "fromTable": "FactEnergy",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "b33353b29882723cbf5b",
+        "fromTable": "FactEnergy",
+        "fromColumn": "LoadKey",
+        "toTable": "DimLoad",
+        "toColumn": "LoadKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataRoot",
+        "kind": "m",
+        "expression": [
+          "\"C:/PowerBI/CHANGE-ME\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+        ]
+      }
+    ]
+  }
+}

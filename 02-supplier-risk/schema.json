@@ -1,0 +1,33 @@
+{
+  "DimSupplier": {
+    "SupplierKey": "int",
+    "Supplier": "text",
+    "RegistrationCountry": "text"
+  },
+  "DimCommodity": {
+    "CommodityKey": "int",
+    "Commodity": "text"
+  },
+  "DimInstitution": {
+    "InstitutionKey": "int",
+    "Institution": "text"
+  },
+  "DimDate": {
+    "Date": "date",
+    "Year": "int",
+    "MonthNo": "int",
+    "Month": "text",
+    "YearMonth": "text",
+    "Quarter": "int"
+  },
+  "FactAwards": {
+    "Date": "date",
+    "WBGFiscalPeriod": "text",
+    "SelectionNumber": "text",
+    "AwardAmountUSD": "number",
+    "AwardRowID": "int",
+    "SupplierKey": "int",
+    "CommodityKey": "int",
+    "InstitutionKey": "int"
+  }
+}

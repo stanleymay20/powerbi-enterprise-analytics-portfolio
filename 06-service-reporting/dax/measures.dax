@@ -1,13 +1,9 @@
-// Create each line as an individual measure in Power BI Desktop.
-Opened Tickets = COUNTROWS(FactTickets)
-Responded Tickets = SUM(FactTickets[IsResponded])
-Closed Tickets = SUM(FactTickets[IsClosed])
-Response SLA % (Responded) = DIVIDE(SUM(FactTickets[ResponseMet]), [Responded Tickets])
-Resolution SLA % (Closed) = DIVIDE(SUM(FactTickets[ResolutionMet]), [Closed Tickets])
-Avg Resolution Hours = AVERAGE(FactTickets[ResolutionHours])
-Median Resolution Hours = MEDIAN(FactTickets[ResolutionHours])
-CSAT Average = AVERAGE(FactTickets[CSAT])
-CSAT Responses = COUNT(FactTickets[CSAT])
-Reopen Rate % = DIVIDE(SUM(FactTickets[Reopened]), [Closed Tickets])
-Backlog EOD = VAR Cut = MAX(DimDate[Date]) + 1 RETURN COUNTROWS(FILTER(CALCULATETABLE(FactTickets, REMOVEFILTERS(DimDate)), FactTickets[OpenedAt] < Cut && (ISBLANK(FactTickets[ClosedAt]) || FactTickets[ClosedAt] >= Cut)))
-Closed Actual Period = VAR StartDate = MIN(DimDate[Date]) VAR EndDate = MAX(DimDate[Date]) + 1 RETURN COUNTROWS(FILTER(CALCULATETABLE(FactTickets, REMOVEFILTERS(DimDate)), NOT ISBLANK(FactTickets[ClosedAt]) && FactTickets[ClosedAt] >= StartDate && FactTickets[ClosedAt] < EndDate))
+// Separate measures. Compare against qa.json after refresh.
+Requests opened in 2025 = COUNTROWS(FactRequests)
+Closed by 2025 year end = SUM(FactRequests[ClosedByCutoff])
+Backlog at 2025 year end = [Requests opened in 2025]-[Closed by 2025 year end]
+Closed cases with target = CALCULATE(COUNTROWS(FactRequests),FactRequests[ClosedByCutoff]=1,FactRequests[HasTarget]=1)
+On-time closure rate (closed with target) = DIVIDE(SUM(FactRequests[MetTargetByCutoff]),[Closed cases with target])
+Elapsed median resolution hours = MEDIAN(FactRequests[ResolutionHours])
+Overdue open at year end = SUM(FactRequests[OverdueOpenAtCutoff])
+Backlog as of selected date = VAR Cut=MAX(DimDate[Date])+1 RETURN COUNTROWS(FILTER(CALCULATETABLE(FactRequests,REMOVEFILTERS(DimDate)),FactRequests[OpenedAt]<Cut && (ISBLANK(FactRequests[ClosedAt]) || FactRequests[ClosedAt]>=Cut)))

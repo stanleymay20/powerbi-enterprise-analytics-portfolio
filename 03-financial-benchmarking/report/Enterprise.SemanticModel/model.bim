@@ -1,0 +1,288 @@
+{
+  "name": "Enterprise",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "DimCompany",
+        "columns": [
+          {
+            "name": "CompanyKey",
+            "dataType": "int64",
+            "sourceColumn": "CompanyKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Company",
+            "dataType": "string",
+            "sourceColumn": "Company",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CIK",
+            "dataType": "string",
+            "sourceColumn": "CIK",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCompany",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimCompany.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"CompanyKey\", Int64.Type}, {\"Company\", type text}, {\"CIK\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimDate.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"Year\", Int64.Type}, {\"MonthNo\", Int64.Type}, {\"Month\", type text}, {\"YearMonth\", type text}, {\"Quarter\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Table.TransformColumns(Typed, {{\"Date\", each if _ = null then null else Date.From(DateTime.FromText(_, [Format=\"yyyy-MM-ddTHH:mm:ss\", Culture=\"en-US\"])), type date}})",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "FactFinancials",
+        "columns": [
+          {
+            "name": "YearEnd",
+            "dataType": "int64",
+            "sourceColumn": "YearEnd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "RevenueUSD",
+            "dataType": "int64",
+            "sourceColumn": "RevenueUSD",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OperatingIncomeUSD",
+            "dataType": "int64",
+            "sourceColumn": "OperatingIncomeUSD",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NetIncomeUSD",
+            "dataType": "int64",
+            "sourceColumn": "NetIncomeUSD",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OperatingCashFlowUSD",
+            "dataType": "int64",
+            "sourceColumn": "OperatingCashFlowUSD",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AssetsUSD",
+            "dataType": "int64",
+            "sourceColumn": "AssetsUSD",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CompanyYearID",
+            "dataType": "int64",
+            "sourceColumn": "CompanyYearID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CompanyKey",
+            "dataType": "int64",
+            "sourceColumn": "CompanyKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactFinancials",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"FactFinancials.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"YearEnd\", Int64.Type}, {\"RevenueUSD\", Int64.Type}, {\"OperatingIncomeUSD\", Int64.Type}, {\"NetIncomeUSD\", Int64.Type}, {\"OperatingCashFlowUSD\", Int64.Type}, {\"AssetsUSD\", Int64.Type}, {\"CompanyYearID\", Int64.Type}, {\"CompanyKey\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Table.TransformColumns(Typed, {{\"Date\", each if _ = null then null else Date.From(DateTime.FromText(_, [Format=\"yyyy-MM-ddTHH:mm:ss\", Culture=\"en-US\"])), type date}})",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Revenue USD",
+            "expression": "SUM(FactFinancials[RevenueUSD])",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "Operating income USD",
+            "expression": "SUM(FactFinancials[OperatingIncomeUSD])",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "Net income USD",
+            "expression": "SUM(FactFinancials[NetIncomeUSD])",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "Operating cash flow USD",
+            "expression": "SUM(FactFinancials[OperatingCashFlowUSD])",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "Operating margin",
+            "expression": "DIVIDE([Operating income USD],[Revenue USD])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Net margin",
+            "expression": "DIVIDE([Net income USD],[Revenue USD])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Assets at latest FY USD",
+            "expression": "VAR Y=MAX(FactFinancials[YearEnd]) RETURN CALCULATE(SUM(FactFinancials[AssetsUSD]),FactFinancials[YearEnd]=Y)",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "FY ending 2026 revenue USD",
+            "expression": "CALCULATE([Revenue USD],FactFinancials[YearEnd]=2026)",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "FY ending 2026 operating income USD",
+            "expression": "CALCULATE([Operating income USD],FactFinancials[YearEnd]=2026)",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "FY ending 2026 operating margin",
+            "expression": "CALCULATE([Operating margin],FactFinancials[YearEnd]=2026)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "FY ending 2026 operating cash flow USD",
+            "expression": "CALCULATE([Operating cash flow USD],FactFinancials[YearEnd]=2026)",
+            "formatString": "$#,0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e38a2970012dc1e64e1b",
+        "fromTable": "FactFinancials",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "27a3a8f5c158b5ad984d",
+        "fromTable": "FactFinancials",
+        "fromColumn": "CompanyKey",
+        "toTable": "DimCompany",
+        "toColumn": "CompanyKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataRoot",
+        "kind": "m",
+        "expression": [
+          "\"C:/PowerBI/CHANGE-ME\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+        ]
+      }
+    ]
+  }
+}

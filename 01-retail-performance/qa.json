@@ -1,13 +1,24 @@
 {
-  "data_contract": "PASS",
-  "fact_rows": 40000,
-  "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
-  "reference_metrics": {
-    "Net Sales": 6457681.59,
-    "COGS": 4647859.66,
-    "Gross Profit": 1809821.93,
-    "Gross Margin %": 0.2802587747284703,
-    "Net Units": 243769.0
+  "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+  "source_snapshot_retrieved": "2026-12-18",
+  "source_files": {
+    "retail.zip": {
+      "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+      "bytes": 45622418
+    }
   },
-  "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+  "fact_rows": 1061163,
+  "reference_kpis": {
+    "Net invoiced value GBP": 19434864.63,
+    "Positive sales GBP": 20961532.49,
+    "Negative line value GBP": 1527041.43,
+    "Sales invoices": 40076,
+    "Net units": 10929312,
+    "Credit or negative lines": 19494
+  },
+  "data_quality": {
+    "raw_rows": 1067371,
+    "excluded_invalid_zero_non_invoice_rows": 6208,
+    "credit_positive_quantity_rows": 1
+  }
 }

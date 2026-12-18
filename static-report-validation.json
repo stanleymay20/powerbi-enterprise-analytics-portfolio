@@ -1,0 +1,50 @@
+{
+  "01-retail-performance": {
+    "visuals": 8,
+    "model_relationships": 3,
+    "measures": 7,
+    "schema_check": "PASS",
+    "local_data_relationship_check": "PASS",
+    "desktop_runtime": "PENDING"
+  },
+  "02-supplier-risk": {
+    "visuals": 8,
+    "model_relationships": 4,
+    "measures": 7,
+    "schema_check": "PASS",
+    "local_data_relationship_check": "PASS",
+    "desktop_runtime": "PENDING"
+  },
+  "03-financial-benchmarking": {
+    "visuals": 8,
+    "model_relationships": 2,
+    "measures": 11,
+    "schema_check": "PASS",
+    "local_data_relationship_check": "PASS",
+    "desktop_runtime": "PENDING"
+  },
+  "04-manufacturing-energy": {
+    "visuals": 8,
+    "model_relationships": 2,
+    "measures": 6,
+    "schema_check": "PASS",
+    "local_data_relationship_check": "PASS",
+    "desktop_runtime": "PENDING"
+  },
+  "05-customer-conversion": {
+    "visuals": 8,
+    "model_relationships": 2,
+    "measures": 5,
+    "schema_check": "PASS",
+    "local_data_relationship_check": "PASS",
+    "desktop_runtime": "PENDING"
+  },
+  "06-service-reporting": {
+    "visuals": 8,
+    "model_relationships": 4,
+    "measures": 8,
+    "schema_check": "PASS",
+    "local_data_relationship_check": "PASS",
+    "desktop_runtime": "PENDING"
+  }
+}

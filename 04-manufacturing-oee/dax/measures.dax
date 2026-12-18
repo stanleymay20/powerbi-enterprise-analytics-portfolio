@@ -1,9 +1,0 @@
-// Create each line as an individual measure in Power BI Desktop.
-Planned Minutes = SUM(FactProduction[PlannedMinutes])
-Run Minutes = SUM(FactProduction[RunMinutes])
-Downtime Minutes = [Planned Minutes] - [Run Minutes]
-Availability % = DIVIDE([Run Minutes], [Planned Minutes])
-Performance % = DIVIDE(SUM(FactProduction[IdealTotalMinutes]), [Run Minutes])
-Weighted Quality % = DIVIDE(SUM(FactProduction[IdealGoodMinutes]), SUM(FactProduction[IdealTotalMinutes]))
-OEE % = DIVIDE(SUM(FactProduction[IdealGoodMinutes]), [Planned Minutes])
-Defect Units = SUM(FactProduction[TotalUnits]) - SUM(FactProduction[GoodUnits])

@@ -1,0 +1,22 @@
+{
+  "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+  "source_snapshot_retrieved": "2026-12-18",
+  "source_files": {
+    "steel.zip": {
+      "sha256": "d82d28b33780ff1582507fcf08ae764ff648af459d58234370c551e62aadeaef",
+      "bytes": 481973
+    }
+  },
+  "fact_rows": 35040,
+  "reference_kpis": {
+    "Energy kWh": 959636.71,
+    "Peak interval-average demand kW": 628.72,
+    "Mean interval-average demand kW": 109.54757,
+    "Intervals with lagging PF below 90%": 19207
+  },
+  "data_quality": {
+    "duplicate_intervals": 0,
+    "missing_15_min_intervals": 0,
+    "end_timestamp_shifted_to_interval_start": true
+  }
+}

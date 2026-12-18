@@ -1,9 +1,8 @@
-// Create each line as an individual measure in Power BI Desktop.
-Net Sales = SUM(FactSales[NetSales])
-COGS = SUM(FactSales[COGS])
-Gross Profit = [Net Sales] - [COGS]
-Gross Margin % = DIVIDE([Gross Profit], [Net Sales])
-Net Units = SUM(FactSales[Units])
-Return Lines % = DIVIDE(CALCULATE(COUNTROWS(FactSales), FactSales[Returned] = 1), COUNTROWS(FactSales))
-Sales LY = CALCULATE([Net Sales], SAMEPERIODLASTYEAR(DimDate[Date]))
-Sales YoY % = DIVIDE([Net Sales] - [Sales LY], [Sales LY])
+// Separate measures. Compare against qa.json after refresh.
+Net invoiced value GBP = SUM(FactSales[LineValueGBP])
+Positive sales GBP = CALCULATE(SUM(FactSales[LineValueGBP]),FactSales[IsCreditOrNegative]=FALSE(),FactSales[Quantity]>0)
+Negative line value GBP = -CALCULATE(SUM(FactSales[LineValueGBP]),FactSales[LineValueGBP]<0)
+Sales invoices = CALCULATE(DISTINCTCOUNT(FactSales[InvoiceID]),FactSales[IsCreditOrNegative]=FALSE(),FactSales[Quantity]>0)
+Net units = SUM(FactSales[Quantity])
+Credit or negative lines = CALCULATE(COUNTROWS(FactSales),FactSales[IsCreditOrNegative]=TRUE())
+Negative value rate = DIVIDE([Negative line value GBP],[Positive sales GBP])

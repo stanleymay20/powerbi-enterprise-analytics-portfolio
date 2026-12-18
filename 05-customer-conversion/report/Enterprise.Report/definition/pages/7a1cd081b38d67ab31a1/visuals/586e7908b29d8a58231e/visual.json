@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "586e7908b29d8a58231e",
+  "position": {
+    "x": 650,
+    "y": 165,
+    "width": 610,
+    "height": 530,
+    "z": 1815,
+    "tabOrder": 1815
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCampaign"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "FactCampaign.Month",
+              "nativeQueryRef": "Month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCampaign"
+                    }
+                  },
+                  "Property": "Record conversion rate"
+                }
+              },
+              "queryRef": "FactCampaign.Record conversion rate",
+              "nativeQueryRef": "Record conversion rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pooled conversion by month-of-year'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

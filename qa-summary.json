@@ -1,89 +1,153 @@
 {
   "01-retail-performance": {
-    "data_contract": "PASS",
-    "fact_rows": 40000,
-    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
-    "reference_metrics": {
-      "Net Sales": 6457681.59,
-      "COGS": 4647859.66,
-      "Gross Profit": 1809821.93,
-      "Gross Margin %": 0.2802587747284703,
-      "Net Units": 243769.0
+    "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+    "source_snapshot_retrieved": "2026-12-18",
+    "source_files": {
+      "retail.zip": {
+        "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+        "bytes": 45622418
+      }
     },
-    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+    "fact_rows": 1061163,
+    "reference_kpis": {
+      "Net invoiced value GBP": 19434864.63,
+      "Positive sales GBP": 20961532.49,
+      "Negative line value GBP": 1527041.43,
+      "Sales invoices": 40076,
+      "Net units": 10929312,
+      "Credit or negative lines": 19494
+    },
+    "data_quality": {
+      "raw_rows": 1067371,
+      "excluded_invalid_zero_non_invoice_rows": 6208,
+      "credit_positive_quantity_rows": 1
+    }
   },
   "02-supplier-risk": {
-    "data_contract": "PASS",
-    "fact_rows": 22000,
-    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
-    "reference_metrics": {
-      "Committed Spend": 230655395.77,
-      "PO Lines": 22000,
-      "Received Lines": 21092.0,
-      "OTIF % (Received)": 0.5261236487767874,
-      "Open Lines": 908.0,
-      "Overdue Open Lines": 601
+    "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+    "source_snapshot_retrieved": "2026-12-18",
+    "source_files": {
+      "procurement.json": {
+        "sha256": "5751e38e0b4ba881dca5941aef21c8fdb7f75ccdbef35bd3f7405217290dd027",
+        "bytes": 2500036
+      }
     },
-    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+    "fact_rows": 4798,
+    "reference_kpis": {
+      "Reported award value USD": 2774081039.49,
+      "Award records": 4798,
+      "Value disclosed records": 4299,
+      "Suppliers (name-country combinations)": 3131,
+      "Top 10 supplier value share": 0.242869,
+      "Supplier HHI (0-10000)": 142.758849
+    },
+    "data_quality": {
+      "raw_rows": 4799,
+      "exact_duplicate_rows_removed": 1,
+      "unknown_award_amount_rows": 499
+    }
   },
-  "03-financial-planning": {
-    "data_contract": "PASS",
-    "fact_rows": 5760,
-    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
-    "reference_metrics": {
-      "Revenue": 172155865.12,
-      "Operating Profit": 32963360.86,
-      "Budget Operating Profit": 31971448.31,
-      "Favorable Variance": 991912.55,
-      "Operating Margin %": 0.19147393460584758
+  "03-financial-benchmarking": {
+    "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+    "source_snapshot_retrieved": "2026-12-18",
+    "source_files": {
+      "walmart.json": {
+        "sha256": "05aff527f9a1343daa31292b3747885b9dc4dade59223c65e2e142698f9fe93b",
+        "bytes": 3818425
+      },
+      "target.json": {
+        "sha256": "d95c8313e8b4cd5355b753a1075c2831b3fe213abb307daff05fccabff7d879b",
+        "bytes": 3806418
+      },
+      "kroger.json": {
+        "sha256": "c459e75eb91436402c548c52dd11a34ea480ffc2c7f131fa5873c4c18cb46036",
+        "bytes": 3944025
+      }
     },
-    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+    "fact_rows": 18,
+    "reference_kpis": {
+      "FY ending 2026 revenue USD": 965585000000,
+      "FY ending 2026 operating income USD": 36832000000,
+      "FY ending 2026 operating margin": 0.038145,
+      "FY ending 2026 operating cash flow USD": 55438000000
+    },
+    "data_quality": {
+      "companies": 3,
+      "annual_periods_per_company": 6,
+      "all_facts_from_10K_10KA": true,
+      "tag_and_filing_accession_recorded": true
+    }
   },
-  "04-manufacturing-oee": {
-    "data_contract": "PASS",
-    "fact_rows": 14294,
-    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
-    "reference_metrics": {
-      "Planned Minutes": 6861120.0,
-      "Downtime Minutes": 892682.0,
-      "Availability %": 0.8698926705843943,
-      "Performance %": 0.8182492638777517,
-      "Weighted Quality %": 0.9586003968327098,
-      "OEE %": 0.6823212536728698
+  "04-manufacturing-energy": {
+    "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+    "source_snapshot_retrieved": "2026-12-18",
+    "source_files": {
+      "steel.zip": {
+        "sha256": "d82d28b33780ff1582507fcf08ae764ff648af459d58234370c551e62aadeaef",
+        "bytes": 481973
+      }
     },
-    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+    "fact_rows": 35040,
+    "reference_kpis": {
+      "Energy kWh": 959636.71,
+      "Peak interval-average demand kW": 628.72,
+      "Mean interval-average demand kW": 109.54757,
+      "Intervals with lagging PF below 90%": 19207
+    },
+    "data_quality": {
+      "duplicate_intervals": 0,
+      "missing_15_min_intervals": 0,
+      "end_timestamp_shifted_to_interval_start": true
+    }
   },
-  "05-customer-revenue": {
-    "data_contract": "PASS",
-    "fact_rows": 26760,
-    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
-    "reference_metrics": {
-      "Ending MRR": 198782.0,
-      "Active Customers": 1018.0,
-      "New MRR (all time)": 396500.0,
-      "Churned MRR (all time)": 195668.0,
-      "Monthly NRR % (Dec 2026)": 0.9671301657114499,
-      "Monthly Logo Churn % (Dec 2026)": 0.04143126177024482
+  "05-customer-conversion": {
+    "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+    "source_snapshot_retrieved": "2026-12-18",
+    "source_files": {
+      "bank.zip": {
+        "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+        "bytes": 1023843
+      }
     },
-    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+    "fact_rows": 41188,
+    "reference_kpis": {
+      "Contact records": 41188,
+      "Term deposit subscriptions": 4640,
+      "Record conversion rate": 0.112654,
+      "Avg reported campaign contacts": 2.567593,
+      "Avg last call seconds": 258.28501
+    },
+    "data_quality": {
+      "raw_rows": 41188,
+      "personal_demographic_fields_excluded": true,
+      "no_unique_customer_id_or_exact_calendar_date": true
+    }
   },
   "06-service-reporting": {
-    "data_contract": "PASS",
-    "fact_rows": 30000,
-    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
-    "reference_metrics": {
-      "Opened Tickets": 30000,
-      "Closed Tickets": 29925.0,
-      "Responded Tickets": 29986.0,
-      "Response SLA % (Responded)": 0.7216367638231175,
-      "Resolution SLA % (Closed)": 0.6847117794486216,
-      "Avg Resolution Hours": 70.5615873015873,
-      "Median Resolution Hours": 43.88,
-      "CSAT Average": 4.013972055888224,
-      "CSAT Responses": 12024,
-      "Reopen Rate %": 0.06315789473684211,
-      "Backlog EOD": 75.0
+    "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+    "source_snapshot_retrieved": "2026-12-18",
+    "source_files": {
+      "boston.csv": {
+        "sha256": "9924067503d044b376001f3fa3ddfc8d378f321e5da8c761d47e8a863a957a56",
+        "bytes": 159465243
+      }
     },
-    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+    "fact_rows": 276093,
+    "reference_kpis": {
+      "Requests opened in 2025": 276093,
+      "Closed by 2025 year end": 201773,
+      "Backlog at 2025 year end": 74320,
+      "Closed cases with target": 183639,
+      "On-time closure rate (closed with target)": 0.891662,
+      "Elapsed median resolution hours": 6.114429,
+      "Overdue open at year end": 66053
+    },
+    "data_quality": {
+      "raw_rows": 276093,
+      "excluded_rows": 0,
+      "invalid_close_timestamps_nulled": 0,
+      "invalid_target_timestamps_nulled": 0,
+      "precise_addresses_photos_and_free_text_excluded": true
+    }
   }
 }

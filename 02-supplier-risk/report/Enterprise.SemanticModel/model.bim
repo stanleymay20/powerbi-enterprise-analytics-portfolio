@@ -1,0 +1,360 @@
+{
+  "name": "Enterprise",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "DimSupplier",
+        "columns": [
+          {
+            "name": "SupplierKey",
+            "dataType": "int64",
+            "sourceColumn": "SupplierKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Supplier",
+            "dataType": "string",
+            "sourceColumn": "Supplier",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RegistrationCountry",
+            "dataType": "string",
+            "sourceColumn": "RegistrationCountry",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimSupplier",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimSupplier.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"SupplierKey\", Int64.Type}, {\"Supplier\", type text}, {\"RegistrationCountry\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCommodity",
+        "columns": [
+          {
+            "name": "CommodityKey",
+            "dataType": "int64",
+            "sourceColumn": "CommodityKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Commodity",
+            "dataType": "string",
+            "sourceColumn": "Commodity",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCommodity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimCommodity.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"CommodityKey\", Int64.Type}, {\"Commodity\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimInstitution",
+        "columns": [
+          {
+            "name": "InstitutionKey",
+            "dataType": "int64",
+            "sourceColumn": "InstitutionKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Institution",
+            "dataType": "string",
+            "sourceColumn": "Institution",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimInstitution",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimInstitution.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"InstitutionKey\", Int64.Type}, {\"Institution\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimDate.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"Year\", Int64.Type}, {\"MonthNo\", Int64.Type}, {\"Month\", type text}, {\"YearMonth\", type text}, {\"Quarter\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Table.TransformColumns(Typed, {{\"Date\", each if _ = null then null else Date.From(DateTime.FromText(_, [Format=\"yyyy-MM-ddTHH:mm:ss\", Culture=\"en-US\"])), type date}})",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "FactAwards",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "WBGFiscalPeriod",
+            "dataType": "string",
+            "sourceColumn": "WBGFiscalPeriod",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SelectionNumber",
+            "dataType": "string",
+            "sourceColumn": "SelectionNumber",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AwardAmountUSD",
+            "dataType": "double",
+            "sourceColumn": "AwardAmountUSD",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AwardRowID",
+            "dataType": "int64",
+            "sourceColumn": "AwardRowID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "SupplierKey",
+            "dataType": "int64",
+            "sourceColumn": "SupplierKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CommodityKey",
+            "dataType": "int64",
+            "sourceColumn": "CommodityKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "InstitutionKey",
+            "dataType": "int64",
+            "sourceColumn": "InstitutionKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactAwards",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"FactAwards.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"WBGFiscalPeriod\", type text}, {\"SelectionNumber\", type text}, {\"AwardAmountUSD\", type number}, {\"AwardRowID\", Int64.Type}, {\"SupplierKey\", Int64.Type}, {\"CommodityKey\", Int64.Type}, {\"InstitutionKey\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Table.TransformColumns(Typed, {{\"Date\", each if _ = null then null else Date.From(DateTime.FromText(_, [Format=\"yyyy-MM-ddTHH:mm:ss\", Culture=\"en-US\"])), type date}})",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Reported award value USD",
+            "expression": "SUM(FactAwards[AwardAmountUSD])",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "Award records",
+            "expression": "COUNTROWS(FactAwards)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Value disclosed records",
+            "expression": "COUNT(FactAwards[AwardAmountUSD])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Suppliers (name-country combinations)",
+            "expression": "DISTINCTCOUNT(FactAwards[SupplierKey])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Disclosure rate",
+            "expression": "DIVIDE([Value disclosed records],[Award records])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Top 10 supplier value share",
+            "expression": "VAR Suppliers = ADDCOLUMNS(VALUES(DimSupplier[SupplierKey]),\"Amt\",[Reported award value USD]) RETURN DIVIDE(SUMX(TOPN(10,Suppliers,[Amt],DESC,DimSupplier[SupplierKey],ASC),[Amt]),[Reported award value USD])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Supplier HHI (0-10000)",
+            "expression": "VAR TotalValue=[Reported award value USD] RETURN 10000*SUMX(VALUES(DimSupplier[SupplierKey]),POWER(DIVIDE([Reported award value USD],TotalValue),2))",
+            "formatString": "0.0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "a3508d2dbd3c6809e1d3",
+        "fromTable": "FactAwards",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "9c625008c07cbb8995e0",
+        "fromTable": "FactAwards",
+        "fromColumn": "SupplierKey",
+        "toTable": "DimSupplier",
+        "toColumn": "SupplierKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "3855f10bd500c620efb3",
+        "fromTable": "FactAwards",
+        "fromColumn": "CommodityKey",
+        "toTable": "DimCommodity",
+        "toColumn": "CommodityKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "af273493dbda5caff32e",
+        "fromTable": "FactAwards",
+        "fromColumn": "InstitutionKey",
+        "toTable": "DimInstitution",
+        "toColumn": "InstitutionKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataRoot",
+        "kind": "m",
+        "expression": [
+          "\"C:/PowerBI/CHANGE-ME\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+        ]
+      }
+    ]
+  }
+}

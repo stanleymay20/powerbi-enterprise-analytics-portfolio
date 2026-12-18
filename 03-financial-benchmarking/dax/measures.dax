@@ -1,0 +1,12 @@
+// Separate measures. Compare against qa.json after refresh.
+Revenue USD = SUM(FactFinancials[RevenueUSD])
+Operating income USD = SUM(FactFinancials[OperatingIncomeUSD])
+Net income USD = SUM(FactFinancials[NetIncomeUSD])
+Operating cash flow USD = SUM(FactFinancials[OperatingCashFlowUSD])
+Operating margin = DIVIDE([Operating income USD],[Revenue USD])
+Net margin = DIVIDE([Net income USD],[Revenue USD])
+Assets at latest FY USD = VAR Y=MAX(FactFinancials[YearEnd]) RETURN CALCULATE(SUM(FactFinancials[AssetsUSD]),FactFinancials[YearEnd]=Y)
+FY ending 2026 revenue USD = CALCULATE([Revenue USD],FactFinancials[YearEnd]=2026)
+FY ending 2026 operating income USD = CALCULATE([Operating income USD],FactFinancials[YearEnd]=2026)
+FY ending 2026 operating margin = CALCULATE([Operating margin],FactFinancials[YearEnd]=2026)
+FY ending 2026 operating cash flow USD = CALCULATE([Operating cash flow USD],FactFinancials[YearEnd]=2026)

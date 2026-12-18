@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "2c46d64c5f0d8d3d2e72",
+  "position": {
+    "x": 20,
+    "y": 125,
+    "width": 610,
+    "height": 570,
+    "z": 1145,
+    "tabOrder": 1145
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "SKU"
+                }
+              },
+              "queryRef": "DimProduct.SKU",
+              "nativeQueryRef": "SKU"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSales"
+                    }
+                  },
+                  "Property": "Negative line value GBP"
+                }
+              },
+              "queryRef": "FactSales.Negative line value GBP",
+              "nativeQueryRef": "Negative line value GBP"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Negative line value by SKU'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

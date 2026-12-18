@@ -1,0 +1,31 @@
+{
+  "DimProduct": {
+    "ProductKey": "int",
+    "SKU": "text",
+    "Description": "text"
+  },
+  "DimCountry": {
+    "CountryKey": "int",
+    "Country": "text"
+  },
+  "DimDate": {
+    "Date": "date",
+    "Year": "int",
+    "MonthNo": "int",
+    "Month": "text",
+    "YearMonth": "text",
+    "Quarter": "int"
+  },
+  "FactSales": {
+    "InvoiceID": "text",
+    "Quantity": "int",
+    "Timestamp": "datetime",
+    "UnitPriceGBP": "number",
+    "Date": "date",
+    "LineValueGBP": "number",
+    "IsCreditOrNegative": "logical",
+    "LineID": "int",
+    "ProductKey": "int",
+    "CountryKey": "int"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "DimCompany": {
+    "CompanyKey": "int",
+    "Company": "text",
+    "CIK": "text"
+  },
+  "DimDate": {
+    "Date": "date",
+    "Year": "int",
+    "MonthNo": "int",
+    "Month": "text",
+    "YearMonth": "text",
+    "Quarter": "int"
+  },
+  "FactFinancials": {
+    "YearEnd": "int",
+    "Date": "date",
+    "RevenueUSD": "int",
+    "OperatingIncomeUSD": "int",
+    "NetIncomeUSD": "int",
+    "OperatingCashFlowUSD": "int",
+    "AssetsUSD": "int",
+    "CompanyYearID": "int",
+    "CompanyKey": "int"
+  }
+}

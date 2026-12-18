@@ -1,19 +1,27 @@
 {
-  "data_contract": "PASS",
-  "fact_rows": 30000,
-  "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
-  "reference_metrics": {
-    "Opened Tickets": 30000,
-    "Closed Tickets": 29925.0,
-    "Responded Tickets": 29986.0,
-    "Response SLA % (Responded)": 0.7216367638231175,
-    "Resolution SLA % (Closed)": 0.6847117794486216,
-    "Avg Resolution Hours": 70.5615873015873,
-    "Median Resolution Hours": 43.88,
-    "CSAT Average": 4.013972055888224,
-    "CSAT Responses": 12024,
-    "Reopen Rate %": 0.06315789473684211,
-    "Backlog EOD": 75.0
+  "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+  "source_snapshot_retrieved": "2026-12-18",
+  "source_files": {
+    "boston.csv": {
+      "sha256": "9924067503d044b376001f3fa3ddfc8d378f321e5da8c761d47e8a863a957a56",
+      "bytes": 159465243
+    }
   },
-  "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+  "fact_rows": 276093,
+  "reference_kpis": {
+    "Requests opened in 2025": 276093,
+    "Closed by 2025 year end": 201773,
+    "Backlog at 2025 year end": 74320,
+    "Closed cases with target": 183639,
+    "On-time closure rate (closed with target)": 0.891662,
+    "Elapsed median resolution hours": 6.114429,
+    "Overdue open at year end": 66053
+  },
+  "data_quality": {
+    "raw_rows": 276093,
+    "excluded_rows": 0,
+    "invalid_close_timestamps_nulled": 0,
+    "invalid_target_timestamps_nulled": 0,
+    "precise_addresses_photos_and_free_text_excluded": true
+  }
 }

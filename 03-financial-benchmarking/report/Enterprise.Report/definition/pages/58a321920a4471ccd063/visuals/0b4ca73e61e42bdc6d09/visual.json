@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "0b4ca73e61e42bdc6d09",
+  "position": {
+    "x": 20,
+    "y": 15,
+    "width": 400,
+    "height": 125,
+    "z": 1035,
+    "tabOrder": 1035
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactFinancials"
+                    }
+                  },
+                  "Property": "FY ending 2026 revenue USD"
+                }
+              },
+              "queryRef": "FactFinancials.FY ending 2026 revenue USD",
+              "nativeQueryRef": "FY ending 2026 revenue USD"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY ending 2026 revenue USD'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

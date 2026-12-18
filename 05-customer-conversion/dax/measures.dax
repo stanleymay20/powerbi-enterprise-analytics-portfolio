@@ -1,0 +1,6 @@
+// Separate measures. Compare against qa.json after refresh.
+Contact records = COUNTROWS(FactCampaign)
+Term deposit subscriptions = SUM(FactCampaign[Outcome])
+Record conversion rate = DIVIDE([Term deposit subscriptions],[Contact records])
+Avg reported campaign contacts = AVERAGE(FactCampaign[CampaignContacts])
+Avg last call seconds = AVERAGE(FactCampaign[LastCallSeconds])

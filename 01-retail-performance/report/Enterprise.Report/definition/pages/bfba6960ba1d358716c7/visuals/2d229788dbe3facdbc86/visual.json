@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "2d229788dbe3facdbc86",
+  "position": {
+    "x": 850,
+    "y": 15,
+    "width": 400,
+    "height": 125,
+    "z": 1865,
+    "tabOrder": 1865
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSales"
+                    }
+                  },
+                  "Property": "Negative value rate"
+                }
+              },
+              "queryRef": "FactSales.Negative value rate",
+              "nativeQueryRef": "Negative value rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Negative value rate'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

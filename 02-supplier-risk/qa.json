@@ -1,14 +1,24 @@
 {
-  "data_contract": "PASS",
-  "fact_rows": 22000,
-  "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
-  "reference_metrics": {
-    "Committed Spend": 230655395.77,
-    "PO Lines": 22000,
-    "Received Lines": 21092.0,
-    "OTIF % (Received)": 0.5261236487767874,
-    "Open Lines": 908.0,
-    "Overdue Open Lines": 601
+  "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+  "source_snapshot_retrieved": "2026-12-18",
+  "source_files": {
+    "procurement.json": {
+      "sha256": "5751e38e0b4ba881dca5941aef21c8fdb7f75ccdbef35bd3f7405217290dd027",
+      "bytes": 2500036
+    }
   },
-  "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+  "fact_rows": 4798,
+  "reference_kpis": {
+    "Reported award value USD": 2774081039.49,
+    "Award records": 4798,
+    "Value disclosed records": 4299,
+    "Suppliers (name-country combinations)": 3131,
+    "Top 10 supplier value share": 0.242869,
+    "Supplier HHI (0-10000)": 142.758849
+  },
+  "data_quality": {
+    "raw_rows": 4799,
+    "exact_duplicate_rows_removed": 1,
+    "unknown_award_amount_rows": 499
+  }
 }

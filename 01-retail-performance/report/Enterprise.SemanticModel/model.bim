@@ -1,0 +1,324 @@
+{
+  "name": "Enterprise",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "DimProduct",
+        "columns": [
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "SKU",
+            "dataType": "string",
+            "sourceColumn": "SKU",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Description",
+            "dataType": "string",
+            "sourceColumn": "Description",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimProduct.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"ProductKey\", Int64.Type}, {\"SKU\", type text}, {\"Description\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCountry",
+        "columns": [
+          {
+            "name": "CountryKey",
+            "dataType": "int64",
+            "sourceColumn": "CountryKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCountry",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimCountry.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"CountryKey\", Int64.Type}, {\"Country\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimDate.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"Year\", Int64.Type}, {\"MonthNo\", Int64.Type}, {\"Month\", type text}, {\"YearMonth\", type text}, {\"Quarter\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Table.TransformColumns(Typed, {{\"Date\", each if _ = null then null else Date.From(DateTime.FromText(_, [Format=\"yyyy-MM-ddTHH:mm:ss\", Culture=\"en-US\"])), type date}})",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "FactSales",
+        "columns": [
+          {
+            "name": "InvoiceID",
+            "dataType": "string",
+            "sourceColumn": "InvoiceID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Timestamp",
+            "dataType": "dateTime",
+            "sourceColumn": "Timestamp",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm:ss"
+          },
+          {
+            "name": "UnitPriceGBP",
+            "dataType": "double",
+            "sourceColumn": "UnitPriceGBP",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "LineValueGBP",
+            "dataType": "double",
+            "sourceColumn": "LineValueGBP",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsCreditOrNegative",
+            "dataType": "boolean",
+            "sourceColumn": "IsCreditOrNegative",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LineID",
+            "dataType": "int64",
+            "sourceColumn": "LineID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CountryKey",
+            "dataType": "int64",
+            "sourceColumn": "CountryKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactSales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"FactSales.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"InvoiceID\", type text}, {\"Quantity\", Int64.Type}, {\"Timestamp\", type datetime}, {\"UnitPriceGBP\", type number}, {\"LineValueGBP\", type number}, {\"LineID\", Int64.Type}, {\"ProductKey\", Int64.Type}, {\"CountryKey\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Table.TransformColumns(Typed, {{\"Date\", each if _ = null then null else Date.From(DateTime.FromText(_, [Format=\"yyyy-MM-ddTHH:mm:ss\", Culture=\"en-US\"])), type date}, {\"IsCreditOrNegative\", each if _ = null then null else Text.Lower(Text.From(_)) = \"true\", type logical}})",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net invoiced value GBP",
+            "expression": "SUM(FactSales[LineValueGBP])",
+            "formatString": "£#,0.00"
+          },
+          {
+            "name": "Positive sales GBP",
+            "expression": "CALCULATE(SUM(FactSales[LineValueGBP]),FactSales[IsCreditOrNegative]=FALSE(),FactSales[Quantity]>0)",
+            "formatString": "£#,0.00"
+          },
+          {
+            "name": "Negative line value GBP",
+            "expression": "-CALCULATE(SUM(FactSales[LineValueGBP]),FactSales[LineValueGBP]<0)",
+            "formatString": "£#,0.00"
+          },
+          {
+            "name": "Sales invoices",
+            "expression": "CALCULATE(DISTINCTCOUNT(FactSales[InvoiceID]),FactSales[IsCreditOrNegative]=FALSE(),FactSales[Quantity]>0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Net units",
+            "expression": "SUM(FactSales[Quantity])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Credit or negative lines",
+            "expression": "CALCULATE(COUNTROWS(FactSales),FactSales[IsCreditOrNegative]=TRUE())",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Negative value rate",
+            "expression": "DIVIDE([Negative line value GBP],[Positive sales GBP])",
+            "formatString": "0.0%"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "09bc1ba2f6f670e3ddd9",
+        "fromTable": "FactSales",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "162191f8f378b51d50ba",
+        "fromTable": "FactSales",
+        "fromColumn": "ProductKey",
+        "toTable": "DimProduct",
+        "toColumn": "ProductKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "275baf7016d3c52ec4a7",
+        "fromTable": "FactSales",
+        "fromColumn": "CountryKey",
+        "toTable": "DimCountry",
+        "toColumn": "CountryKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataRoot",
+        "kind": "m",
+        "expression": [
+          "\"C:/PowerBI/CHANGE-ME\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+        ]
+      }
+    ]
+  }
+}

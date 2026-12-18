@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "c4a44310717fd9ae5191",
+  "position": {
+    "x": 20,
+    "y": 125,
+    "width": 610,
+    "height": 570,
+    "z": 1145,
+    "tabOrder": 1145
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimLoad"
+                    }
+                  },
+                  "Property": "LoadType"
+                }
+              },
+              "queryRef": "DimLoad.LoadType",
+              "nativeQueryRef": "LoadType"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEnergy"
+                    }
+                  },
+                  "Property": "Energy kWh"
+                }
+              },
+              "queryRef": "FactEnergy.Energy kWh",
+              "nativeQueryRef": "Energy kWh"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Energy by recorded load type'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

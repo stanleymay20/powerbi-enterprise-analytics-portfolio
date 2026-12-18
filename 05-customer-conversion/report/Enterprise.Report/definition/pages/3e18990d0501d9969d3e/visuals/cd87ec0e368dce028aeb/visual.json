@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "cd87ec0e368dce028aeb",
+  "position": {
+    "x": 650,
+    "y": 125,
+    "width": 610,
+    "height": 570,
+    "z": 1775,
+    "tabOrder": 1775
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCampaign"
+                    }
+                  },
+                  "Property": "ContactBand"
+                }
+              },
+              "queryRef": "FactCampaign.ContactBand",
+              "nativeQueryRef": "ContactBand"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCampaign"
+                    }
+                  },
+                  "Property": "Contact records"
+                }
+              },
+              "queryRef": "FactCampaign.Contact records",
+              "nativeQueryRef": "Contact records"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Record volume by contact frequency band'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

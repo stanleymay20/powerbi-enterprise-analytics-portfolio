@@ -1,0 +1,7 @@
+// Separate measures. Compare against qa.json after refresh.
+Energy kWh = SUM(FactEnergy[EnergyKWh])
+Peak interval-average demand kW = MAX(FactEnergy[AverageDemandKW])
+Mean interval-average demand kW = AVERAGE(FactEnergy[AverageDemandKW])
+Intervals with lagging PF below 90% = CALCULATE(COUNTROWS(FactEnergy),FactEnergy[LaggingPFPercent]<90)
+Interval count = COUNTROWS(FactEnergy)
+Low PF interval share = DIVIDE([Intervals with lagging PF below 90%],[Interval count])

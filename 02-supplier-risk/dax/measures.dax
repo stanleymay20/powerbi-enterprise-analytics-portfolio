@@ -1,8 +1,8 @@
-// Create each line as an individual measure in Power BI Desktop.
-Committed Spend = SUM(FactPurchaseOrders[OrderedValue])
-PO Lines = COUNTROWS(FactPurchaseOrders)
-Received Lines = SUM(FactPurchaseOrders[IsReceived])
-OTIF % (Received) = DIVIDE(SUM(FactPurchaseOrders[OnTimeInFull]), [Received Lines])
-Open Lines = [PO Lines] - [Received Lines]
-Fill Rate % = DIVIDE(SUM(FactPurchaseOrders[ReceivedQty]), SUM(FactPurchaseOrders[OrderedQty]))
-Overdue Open Lines = CALCULATE(COUNTROWS(FactPurchaseOrders), FactPurchaseOrders[IsReceived] = 0, FactPurchaseOrders[DueDate] <= DATE(2026,12,31))
+// Separate measures. Compare against qa.json after refresh.
+Reported award value USD = SUM(FactAwards[AwardAmountUSD])
+Award records = COUNTROWS(FactAwards)
+Value disclosed records = COUNT(FactAwards[AwardAmountUSD])
+Suppliers (name-country combinations) = DISTINCTCOUNT(FactAwards[SupplierKey])
+Disclosure rate = DIVIDE([Value disclosed records],[Award records])
+Top 10 supplier value share = VAR Suppliers = ADDCOLUMNS(VALUES(DimSupplier[SupplierKey]),"Amt",[Reported award value USD]) RETURN DIVIDE(SUMX(TOPN(10,Suppliers,[Amt],DESC,DimSupplier[SupplierKey],ASC),[Amt]),[Reported award value USD])
+Supplier HHI (0-10000) = VAR TotalValue=[Reported award value USD] RETURN 10000*SUMX(VALUES(DimSupplier[SupplierKey]),POWER(DIVIDE([Reported award value USD],TotalValue),2))

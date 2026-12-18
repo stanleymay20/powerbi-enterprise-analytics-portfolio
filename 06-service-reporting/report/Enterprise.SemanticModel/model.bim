@@ -1,0 +1,404 @@
+{
+  "name": "Enterprise",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "DimDepartment",
+        "columns": [
+          {
+            "name": "DepartmentKey",
+            "dataType": "int64",
+            "sourceColumn": "DepartmentKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "sourceColumn": "Department",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Subject",
+            "dataType": "string",
+            "sourceColumn": "Subject",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDepartment",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimDepartment.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"DepartmentKey\", Int64.Type}, {\"Department\", type text}, {\"Subject\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimReason",
+        "columns": [
+          {
+            "name": "ReasonKey",
+            "dataType": "int64",
+            "sourceColumn": "ReasonKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Reason",
+            "dataType": "string",
+            "sourceColumn": "Reason",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimReason",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimReason.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"ReasonKey\", Int64.Type}, {\"Reason\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimNeighborhood",
+        "columns": [
+          {
+            "name": "NeighborhoodKey",
+            "dataType": "int64",
+            "sourceColumn": "NeighborhoodKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Neighborhood",
+            "dataType": "string",
+            "sourceColumn": "Neighborhood",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimNeighborhood",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimNeighborhood.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"NeighborhoodKey\", Int64.Type}, {\"Neighborhood\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimDate.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"Year\", Int64.Type}, {\"MonthNo\", Int64.Type}, {\"Month\", type text}, {\"YearMonth\", type text}, {\"Quarter\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Table.TransformColumns(Typed, {{\"Date\", each if _ = null then null else Date.From(DateTime.FromText(_, [Format=\"yyyy-MM-ddTHH:mm:ss\", Culture=\"en-US\"])), type date}})",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "FactRequests",
+        "columns": [
+          {
+            "name": "CaseID",
+            "dataType": "string",
+            "sourceColumn": "CaseID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "OpenedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "OpenedAt",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm:ss"
+          },
+          {
+            "name": "ClosedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "ClosedAt",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm:ss"
+          },
+          {
+            "name": "TargetAt",
+            "dataType": "dateTime",
+            "sourceColumn": "TargetAt",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd HH:mm:ss"
+          },
+          {
+            "name": "ClosedByCutoff",
+            "dataType": "int64",
+            "sourceColumn": "ClosedByCutoff",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HasTarget",
+            "dataType": "int64",
+            "sourceColumn": "HasTarget",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MetTargetByCutoff",
+            "dataType": "int64",
+            "sourceColumn": "MetTargetByCutoff",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ResolutionHours",
+            "dataType": "double",
+            "sourceColumn": "ResolutionHours",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OverdueOpenAtCutoff",
+            "dataType": "int64",
+            "sourceColumn": "OverdueOpenAtCutoff",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Channel",
+            "dataType": "string",
+            "sourceColumn": "Channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DepartmentKey",
+            "dataType": "int64",
+            "sourceColumn": "DepartmentKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ReasonKey",
+            "dataType": "int64",
+            "sourceColumn": "ReasonKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "NeighborhoodKey",
+            "dataType": "int64",
+            "sourceColumn": "NeighborhoodKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactRequests",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"FactRequests.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"CaseID\", type text}, {\"OpenedAt\", type datetime}, {\"ClosedAt\", type datetime}, {\"TargetAt\", type datetime}, {\"ClosedByCutoff\", Int64.Type}, {\"HasTarget\", Int64.Type}, {\"MetTargetByCutoff\", Int64.Type}, {\"ResolutionHours\", type number}, {\"OverdueOpenAtCutoff\", Int64.Type}, {\"Channel\", type text}, {\"DepartmentKey\", Int64.Type}, {\"ReasonKey\", Int64.Type}, {\"NeighborhoodKey\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Table.TransformColumns(Typed, {{\"Date\", each if _ = null then null else Date.From(DateTime.FromText(_, [Format=\"yyyy-MM-ddTHH:mm:ss\", Culture=\"en-US\"])), type date}})",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Requests opened in 2025",
+            "expression": "COUNTROWS(FactRequests)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Closed by 2025 year end",
+            "expression": "SUM(FactRequests[ClosedByCutoff])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Backlog at 2025 year end",
+            "expression": "[Requests opened in 2025]-[Closed by 2025 year end]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Closed cases with target",
+            "expression": "CALCULATE(COUNTROWS(FactRequests),FactRequests[ClosedByCutoff]=1,FactRequests[HasTarget]=1)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "On-time closure rate (closed with target)",
+            "expression": "DIVIDE(SUM(FactRequests[MetTargetByCutoff]),[Closed cases with target])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Elapsed median resolution hours",
+            "expression": "MEDIAN(FactRequests[ResolutionHours])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Overdue open at year end",
+            "expression": "SUM(FactRequests[OverdueOpenAtCutoff])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Backlog as of selected date",
+            "expression": "VAR Cut=MAX(DimDate[Date])+1 RETURN COUNTROWS(FILTER(CALCULATETABLE(FactRequests,REMOVEFILTERS(DimDate)),FactRequests[OpenedAt]<Cut && (ISBLANK(FactRequests[ClosedAt]) || FactRequests[ClosedAt]>=Cut)))",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "8168986d672d78d0cf95",
+        "fromTable": "FactRequests",
+        "fromColumn": "Date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "fbe4325937d168b200f3",
+        "fromTable": "FactRequests",
+        "fromColumn": "DepartmentKey",
+        "toTable": "DimDepartment",
+        "toColumn": "DepartmentKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "7ea6207e9cf72722576e",
+        "fromTable": "FactRequests",
+        "fromColumn": "ReasonKey",
+        "toTable": "DimReason",
+        "toColumn": "ReasonKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "8d99282671d7fbd7ee6a",
+        "fromTable": "FactRequests",
+        "fromColumn": "NeighborhoodKey",
+        "toTable": "DimNeighborhood",
+        "toColumn": "NeighborhoodKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataRoot",
+        "kind": "m",
+        "expression": [
+          "\"C:/PowerBI/CHANGE-ME\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+        ]
+      }
+    ]
+  }
+}

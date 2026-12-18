@@ -1,0 +1,25 @@
+{
+  "DimLoad": {
+    "LoadKey": "int",
+    "LoadType": "text"
+  },
+  "DimDate": {
+    "Date": "date",
+    "Year": "int",
+    "MonthNo": "int",
+    "Month": "text",
+    "YearMonth": "text",
+    "Quarter": "int"
+  },
+  "FactEnergy": {
+    "IntervalID": "int",
+    "Date": "date",
+    "TimestampStart": "datetime",
+    "Hour": "int",
+    "DayType": "text",
+    "EnergyKWh": "number",
+    "AverageDemandKW": "number",
+    "LaggingPFPercent": "number",
+    "LoadKey": "int"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "25200cab22941dbc1157",
+  "position": {
+    "x": 850,
+    "y": 15,
+    "width": 400,
+    "height": 125,
+    "z": 1865,
+    "tabOrder": 1865
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactFinancials"
+                    }
+                  },
+                  "Property": "FY ending 2026 operating cash flow USD"
+                }
+              },
+              "queryRef": "FactFinancials.FY ending 2026 operating cash flow USD",
+              "nativeQueryRef": "FY ending 2026 operating cash flow USD"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY ending 2026 operating cash flow USD'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

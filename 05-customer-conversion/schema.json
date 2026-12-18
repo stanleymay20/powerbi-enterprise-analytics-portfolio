@@ -1,0 +1,23 @@
+{
+  "DimChannel": {
+    "ChannelKey": "int",
+    "Channel": "text"
+  },
+  "DimPriorOutcome": {
+    "PriorOutcomeKey": "int",
+    "PriorOutcome": "text"
+  },
+  "FactCampaign": {
+    "ContactRecordID": "int",
+    "Month": "text",
+    "MonthNo": "int",
+    "Weekday": "text",
+    "CampaignContacts": "int",
+    "LastCallSeconds": "int",
+    "PreviousContacts": "int",
+    "ContactBand": "text",
+    "Outcome": "int",
+    "ChannelKey": "int",
+    "PriorOutcomeKey": "int"
+  }
+}

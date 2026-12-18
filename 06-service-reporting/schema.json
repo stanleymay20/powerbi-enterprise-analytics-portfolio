@@ -1,0 +1,39 @@
+{
+  "DimDepartment": {
+    "DepartmentKey": "int",
+    "Department": "text",
+    "Subject": "text"
+  },
+  "DimReason": {
+    "ReasonKey": "int",
+    "Reason": "text"
+  },
+  "DimNeighborhood": {
+    "NeighborhoodKey": "int",
+    "Neighborhood": "text"
+  },
+  "DimDate": {
+    "Date": "date",
+    "Year": "int",
+    "MonthNo": "int",
+    "Month": "text",
+    "YearMonth": "text",
+    "Quarter": "int"
+  },
+  "FactRequests": {
+    "CaseID": "text",
+    "Date": "date",
+    "OpenedAt": "datetime",
+    "ClosedAt": "datetime",
+    "TargetAt": "datetime",
+    "ClosedByCutoff": "int",
+    "HasTarget": "int",
+    "MetTargetByCutoff": "int",
+    "ResolutionHours": "number",
+    "OverdueOpenAtCutoff": "int",
+    "Channel": "text",
+    "DepartmentKey": "int",
+    "ReasonKey": "int",
+    "NeighborhoodKey": "int"
+  }
+}

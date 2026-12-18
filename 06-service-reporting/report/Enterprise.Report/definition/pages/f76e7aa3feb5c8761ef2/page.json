@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "f76e7aa3feb5c8761ef2",
+  "displayName": "Public Service SLA and Backlog Intelligence",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

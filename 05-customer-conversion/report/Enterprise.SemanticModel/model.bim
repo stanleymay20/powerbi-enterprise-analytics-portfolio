@@ -1,0 +1,238 @@
+{
+  "name": "Enterprise",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "DimChannel",
+        "columns": [
+          {
+            "name": "ChannelKey",
+            "dataType": "int64",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Channel",
+            "dataType": "string",
+            "sourceColumn": "Channel",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimChannel",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimChannel.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"ChannelKey\", Int64.Type}, {\"Channel\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimPriorOutcome",
+        "columns": [
+          {
+            "name": "PriorOutcomeKey",
+            "dataType": "int64",
+            "sourceColumn": "PriorOutcomeKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "PriorOutcome",
+            "dataType": "string",
+            "sourceColumn": "PriorOutcome",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimPriorOutcome",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"DimPriorOutcome.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"PriorOutcomeKey\", Int64.Type}, {\"PriorOutcome\", type text}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactCampaign",
+        "columns": [
+          {
+            "name": "ContactRecordID",
+            "dataType": "int64",
+            "sourceColumn": "ContactRecordID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weekday",
+            "dataType": "string",
+            "sourceColumn": "Weekday",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CampaignContacts",
+            "dataType": "int64",
+            "sourceColumn": "CampaignContacts",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LastCallSeconds",
+            "dataType": "int64",
+            "sourceColumn": "LastCallSeconds",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PreviousContacts",
+            "dataType": "int64",
+            "sourceColumn": "PreviousContacts",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ContactBand",
+            "dataType": "string",
+            "sourceColumn": "ContactBand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Outcome",
+            "dataType": "int64",
+            "sourceColumn": "Outcome",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ChannelKey",
+            "dataType": "int64",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "PriorOutcomeKey",
+            "dataType": "int64",
+            "sourceColumn": "PriorOutcomeKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactCampaign",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataRoot & \"/\" & \"FactCampaign.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    EmptyAsNull = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(EmptyAsNull, {{\"ContactRecordID\", Int64.Type}, {\"Month\", type text}, {\"MonthNo\", Int64.Type}, {\"Weekday\", type text}, {\"CampaignContacts\", Int64.Type}, {\"LastCallSeconds\", Int64.Type}, {\"PreviousContacts\", Int64.Type}, {\"ContactBand\", type text}, {\"Outcome\", Int64.Type}, {\"ChannelKey\", Int64.Type}, {\"PriorOutcomeKey\", Int64.Type}}, \"en-US\"),",
+                "    ISOAndBoolean = Typed",
+                "in",
+                "    ISOAndBoolean"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Contact records",
+            "expression": "COUNTROWS(FactCampaign)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Term deposit subscriptions",
+            "expression": "SUM(FactCampaign[Outcome])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Record conversion rate",
+            "expression": "DIVIDE([Term deposit subscriptions],[Contact records])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Avg reported campaign contacts",
+            "expression": "AVERAGE(FactCampaign[CampaignContacts])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Avg last call seconds",
+            "expression": "AVERAGE(FactCampaign[LastCallSeconds])",
+            "formatString": "0.0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "11a7437ff534abc790dc",
+        "fromTable": "FactCampaign",
+        "fromColumn": "ChannelKey",
+        "toTable": "DimChannel",
+        "toColumn": "ChannelKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "d7d9be6a6c44ecfcf12e",
+        "fromTable": "FactCampaign",
+        "fromColumn": "PriorOutcomeKey",
+        "toTable": "DimPriorOutcome",
+        "toColumn": "PriorOutcomeKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataRoot",
+        "kind": "m",
+        "expression": [
+          "\"C:/PowerBI/CHANGE-ME\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+        ]
+      }
+    ]
+  }
+}

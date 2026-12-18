@@ -1,0 +1,31 @@
+{
+  "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+  "source_snapshot_retrieved": "2026-12-18",
+  "source_files": {
+    "walmart.json": {
+      "sha256": "05aff527f9a1343daa31292b3747885b9dc4dade59223c65e2e142698f9fe93b",
+      "bytes": 3818425
+    },
+    "target.json": {
+      "sha256": "d95c8313e8b4cd5355b753a1075c2831b3fe213abb307daff05fccabff7d879b",
+      "bytes": 3806418
+    },
+    "kroger.json": {
+      "sha256": "c459e75eb91436402c548c52dd11a34ea480ffc2c7f131fa5873c4c18cb46036",
+      "bytes": 3944025
+    }
+  },
+  "fact_rows": 18,
+  "reference_kpis": {
+    "FY ending 2026 revenue USD": 965585000000,
+    "FY ending 2026 operating income USD": 36832000000,
+    "FY ending 2026 operating margin": 0.038145,
+    "FY ending 2026 operating cash flow USD": 55438000000
+  },
+  "data_quality": {
+    "companies": 3,
+    "annual_periods_per_company": 6,
+    "all_facts_from_10K_10KA": true,
+    "tag_and_filing_accession_recorded": true
+  }
+}

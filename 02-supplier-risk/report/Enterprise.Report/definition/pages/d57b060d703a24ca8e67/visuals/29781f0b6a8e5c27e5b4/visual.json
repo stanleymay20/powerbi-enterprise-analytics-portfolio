@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "29781f0b6a8e5c27e5b4",
+  "position": {
+    "x": 435,
+    "y": 15,
+    "width": 400,
+    "height": 125,
+    "z": 1450,
+    "tabOrder": 1450
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAwards"
+                    }
+                  },
+                  "Property": "Award records"
+                }
+              },
+              "queryRef": "FactAwards.Award records",
+              "nativeQueryRef": "Award records"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Award records'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

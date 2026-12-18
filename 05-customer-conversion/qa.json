@@ -1,0 +1,23 @@
+{
+  "status": "REAL SOURCE DATA VALIDATED (Python; not Power BI Desktop)",
+  "source_snapshot_retrieved": "2026-12-18",
+  "source_files": {
+    "bank.zip": {
+      "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+      "bytes": 1023843
+    }
+  },
+  "fact_rows": 41188,
+  "reference_kpis": {
+    "Contact records": 41188,
+    "Term deposit subscriptions": 4640,
+    "Record conversion rate": 0.112654,
+    "Avg reported campaign contacts": 2.567593,
+    "Avg last call seconds": 258.28501
+  },
+  "data_quality": {
+    "raw_rows": 41188,
+    "personal_demographic_fields_excluded": true,
+    "no_unique_customer_id_or_exact_calendar_date": true
+  }
+}
