@@ -1,0 +1,21 @@
+name: Retail advanced analytics tests
+on:
+  pull_request:
+    paths:
+      - '01-retail-performance/**'
+      - '.github/workflows/retail-advanced-tests.yml'
+  push:
+    branches: ['upgrade/retail-advanced-analytics']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 openpyxl==3.1.5
+      - run: python -m unittest discover -s 01-retail-performance -p test_advanced_analytics.py -v
