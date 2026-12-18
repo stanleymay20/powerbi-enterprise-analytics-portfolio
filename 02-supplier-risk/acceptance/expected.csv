@@ -1,0 +1,31 @@
+Scenario,Measure,Expected,Tolerance,DesktopStatus
+All records,Reported award value USD,2774081039.49,0.0277408103949,PENDING
+All records,Award records,4798,1e-06,PENDING
+All records,Value disclosed records,4299,1e-06,PENDING
+All records,Suppliers (name-country combinations),3131,1e-06,PENDING
+All records,Disclosure rate,0.895998332638599,1e-06,PENDING
+All records,Undisclosed award records,499,1e-06,PENDING
+All records,Undisclosed award share,0.104001667361401,1e-06,PENDING
+All records,Mean disclosed award USD,645285.191786462,6.45285191786462e-06,PENDING
+All records,Top 10 supplier value share,0.242868901488135,1e-06,PENDING
+All records,Supplier HHI (0-10000),142.758849121633,1e-06,PENDING
+Consulting,Reported award value USD,560270772.27,0.0056027077227,PENDING
+Consulting,Award records,1321,1e-06,PENDING
+Consulting,Value disclosed records,1262,1e-06,PENDING
+Consulting,Suppliers (name-country combinations),1020,1e-06,PENDING
+Consulting,Disclosure rate,0.955336866010598,1e-06,PENDING
+Consulting,Undisclosed award records,59,1e-06,PENDING
+Consulting,Undisclosed award share,0.044663133989402,1e-06,PENDING
+Consulting,Mean disclosed award USD,443954.6531458,4.439546531458e-06,PENDING
+Consulting,Top 10 supplier value share,0.14620543985922,1e-06,PENDING
+Consulting,Supplier HHI (0-10000),47.5445642875684,1e-06,PENDING
+2024 awards,Reported award value USD,143063027.05,0.0014306302705,PENDING
+2024 awards,Award records,315,1e-06,PENDING
+2024 awards,Value disclosed records,282,1e-06,PENDING
+2024 awards,Suppliers (name-country combinations),274,1e-06,PENDING
+2024 awards,Disclosure rate,0.895238095238095,1e-06,PENDING
+2024 awards,Undisclosed award records,33,1e-06,PENDING
+2024 awards,Undisclosed award share,0.104761904761905,1e-06,PENDING
+2024 awards,Mean disclosed award USD,507315.698758865,5.07315698758865e-06,PENDING
+2024 awards,Top 10 supplier value share,0.21309567844769,1e-06,PENDING
+2024 awards,Supplier HHI (0-10000),100.321232509375,1e-06,PENDING

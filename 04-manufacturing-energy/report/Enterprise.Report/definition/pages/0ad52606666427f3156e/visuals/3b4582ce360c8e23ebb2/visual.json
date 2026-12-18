@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "3b4582ce360c8e23ebb2",
+  "position": {
+    "x": 850,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1945,
+    "tabOrder": 1945
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEnergy"
+                    }
+                  },
+                  "Property": "Intervals with lagging PF below 90%"
+                }
+              },
+              "queryRef": "FactEnergy.Intervals with lagging PF below 90%",
+              "nativeQueryRef": "Intervals with lagging PF below 90%"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Intervals with lagging PF below 90%'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

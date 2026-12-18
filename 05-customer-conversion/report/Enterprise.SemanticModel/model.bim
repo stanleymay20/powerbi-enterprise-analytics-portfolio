@@ -197,6 +197,21 @@
             "name": "Avg last call seconds",
             "expression": "AVERAGE(FactCampaign[LastCallSeconds])",
             "formatString": "0.0"
+          },
+          {
+            "name": "Unconverted records",
+            "expression": "[Contact records]-[Term deposit subscriptions]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Contact records per subscription",
+            "expression": "DIVIDE([Contact records],[Term deposit subscriptions])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Contact volume share",
+            "expression": "DIVIDE([Contact records],CALCULATE([Contact records],REMOVEFILTERS(DimChannel)))",
+            "formatString": "0.0%"
           }
         ]
       }

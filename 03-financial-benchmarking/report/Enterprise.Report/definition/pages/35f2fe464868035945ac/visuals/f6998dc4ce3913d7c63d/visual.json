@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "f6998dc4ce3913d7c63d",
+  "position": {
+    "x": 20,
+    "y": 230,
+    "width": 610,
+    "height": 465,
+    "z": 1250,
+    "tabOrder": 1250
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCompany"
+                    }
+                  },
+                  "Property": "Company"
+                }
+              },
+              "queryRef": "DimCompany.Company",
+              "nativeQueryRef": "Company"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactFinancials"
+                    }
+                  },
+                  "Property": "FY ending 2026 operating cash flow USD"
+                }
+              },
+              "queryRef": "FactFinancials.FY ending 2026 operating cash flow USD",
+              "nativeQueryRef": "FY ending 2026 operating cash flow USD"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactFinancials"
+                  }
+                },
+                "Property": "FY ending 2026 operating cash flow USD"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY ending 2026 operating cash flow'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

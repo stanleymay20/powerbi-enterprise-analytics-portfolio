@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "28f14913c6178b495df0",
+  "position": {
+    "x": 850,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1945,
+    "tabOrder": 1945
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactFinancials"
+                    }
+                  },
+                  "Property": "Assets at latest FY USD"
+                }
+              },
+              "queryRef": "FactFinancials.Assets at latest FY USD",
+              "nativeQueryRef": "Assets at latest FY USD"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Assets at latest FY USD'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "f588dde31ba78d14d322",
+  "position": {
+    "x": 20,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1115,
+    "tabOrder": 1115
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAwards"
+                    }
+                  },
+                  "Property": "Supplier HHI (0-10000)"
+                }
+              },
+              "queryRef": "FactAwards.Supplier HHI (0-10000)",
+              "nativeQueryRef": "Supplier HHI (0-10000)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Supplier HHI (0-10000)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

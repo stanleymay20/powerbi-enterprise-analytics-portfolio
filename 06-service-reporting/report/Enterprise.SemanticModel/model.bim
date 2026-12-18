@@ -341,6 +341,21 @@
             "name": "Backlog as of selected date",
             "expression": "VAR Cut=MAX(DimDate[Date])+1 RETURN COUNTROWS(FILTER(CALCULATETABLE(FactRequests,REMOVEFILTERS(DimDate)),FactRequests[OpenedAt]<Cut && (ISBLANK(FactRequests[ClosedAt]) || FactRequests[ClosedAt]>=Cut)))",
             "formatString": "#,0"
+          },
+          {
+            "name": "Cohort closure rate",
+            "expression": "DIVIDE([Closed by 2025 year end],[Requests opened in 2025])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Target coverage rate",
+            "expression": "DIVIDE(SUM(FactRequests[HasTarget]),[Requests opened in 2025])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Overdue backlog share",
+            "expression": "DIVIDE([Overdue open at year end],[Backlog at 2025 year end])",
+            "formatString": "0.0%"
           }
         ]
       }

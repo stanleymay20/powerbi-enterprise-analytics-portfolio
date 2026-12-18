@@ -4,3 +4,6 @@ Term deposit subscriptions = SUM(FactCampaign[Outcome])
 Record conversion rate = DIVIDE([Term deposit subscriptions],[Contact records])
 Avg reported campaign contacts = AVERAGE(FactCampaign[CampaignContacts])
 Avg last call seconds = AVERAGE(FactCampaign[LastCallSeconds])
+Unconverted records = [Contact records]-[Term deposit subscriptions]
+Contact records per subscription = DIVIDE([Contact records],[Term deposit subscriptions])
+Contact volume share = DIVIDE([Contact records],CALCULATE([Contact records],REMOVEFILTERS(DimChannel)))

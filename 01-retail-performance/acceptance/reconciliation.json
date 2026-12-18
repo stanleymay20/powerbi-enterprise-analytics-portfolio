@@ -1,0 +1,12 @@
+{
+  "source_snapshot_retrieved": "2026-12-18",
+  "SQL_vs_initial_python_KPIs": 6,
+  "SQL_fact_grain_and_value_invariants": 4,
+  "DAX_test_cases_prepared": 30,
+  "scenarios": [
+    "All records",
+    "UK customers",
+    "Jan 2011"
+  ],
+  "status": "SQL RECONCILED; DAX EXECUTION PENDING"
+}

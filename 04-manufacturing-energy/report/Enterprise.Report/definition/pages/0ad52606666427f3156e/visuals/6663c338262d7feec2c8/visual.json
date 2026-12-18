@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "6663c338262d7feec2c8",
+  "position": {
+    "x": 650,
+    "y": 230,
+    "width": 610,
+    "height": 465,
+    "z": 1880,
+    "tabOrder": 1880
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimLoad"
+                    }
+                  },
+                  "Property": "LoadType"
+                }
+              },
+              "queryRef": "DimLoad.LoadType",
+              "nativeQueryRef": "LoadType"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEnergy"
+                    }
+                  },
+                  "Property": "Interval load factor"
+                }
+              },
+              "queryRef": "FactEnergy.Interval load factor",
+              "nativeQueryRef": "Interval load factor"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactEnergy"
+                  }
+                },
+                "Property": "Interval load factor"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mean / peak interval demand by load type'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

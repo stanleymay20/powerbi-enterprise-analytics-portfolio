@@ -2,6 +2,7 @@
 The generated files are desktop acceptance candidates, not verified Power BI renderings.
 """
 import json, hashlib, re, shutil
+from report_enhancements import ADVANCED, THEME
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 S='https://developer.microsoft.com/json-schemas/fabric/item/report/'
@@ -74,6 +75,14 @@ CONFIG={
 'Backlog as of selected date':('VAR Cut=MAX(DimDate[Date])+1 RETURN COUNTROWS(FILTER(CALCULATETABLE(FactRequests,REMOVEFILTERS(DimDate)),FactRequests[OpenedAt]<Cut && (ISBLANK(FactRequests[ClosedAt]) || FactRequests[ClosedAt]>=Cut)))','#,0')},
 'cards':['Requests opened in 2025','Backlog at 2025 year end','On-time closure rate (closed with target)'],
 'charts':[('lineChart','DimDate','YearMonth','Backlog as of selected date','2025 request cohort backlog'),('clusteredBarChart','DimDepartment','Department','Requests opened in 2025','Opened requests by department'),('clusteredBarChart','DimReason','Reason','Overdue open at year end','Overdue open cases by reason'),('clusteredBarChart','DimNeighborhood','Neighborhood','Elapsed median resolution hours','Median hours by neighborhood')]}}
+# High-cardinality SKU visual displays only ranked positive credit/negative exposure.
+CONFIG['01-retail-performance']['charts'][2]=('clusteredBarChart','DimProduct','SKU','Top 10 SKU negative value GBP','Top ranked negative-value SKUs (ties included)')
+# Explicit FY 2026 measures respect any contradictory selected FY filter.
+for name,(expr,fmt) in list(CONFIG['03-financial-benchmarking']['measures'].items()):
+    if name.startswith('FY ending 2026 '):
+        CONFIG['03-financial-benchmarking']['measures'][name]=(expr.replace('FactFinancials[YearEnd]=2026)','KEEPFILTERS(FactFinancials[YearEnd]=2026))'),fmt)
+for project,enh in ADVANCED.items():
+    CONFIG[project]['measures'].update(enh['measures'])
 def write(path,o):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n')
@@ -97,7 +106,22 @@ def visual(root,page,p,name,x,y,w,h,typ,roles,title):
        'position':{'x':x,'y':y,'width':w,'height':h,'z':1000+int(x+y),'tabOrder':1000+int(x+y)},
        'visual':{'visualType':typ,'query':{'queryState':{role:{'projections':[proj]} for role,proj in roles.items()}},
        'visualContainerObjects':{'title':[{'properties':{'show':{'expr':{'Literal':{'Value':'true'}}},'text':{'expr':{'Literal':{'Value':"'"+title.replace("'","''")+"'"}}}}}]}}}
+    if 'Category' in roles and 'Y' in roles:
+        chronological=roles['Category']['nativeQueryRef'] in ('Year','YearEnd','YearMonth','Month','MonthNo','Hour','ContactBand')
+        sort_by_category=typ=='lineChart' or chronological
+        sort_role='Category' if sort_by_category else 'Y'
+        o['visual']['query']['sortDefinition']={'sort':[{'field':roles[sort_role]['field'],'direction':'Ascending' if sort_by_category else 'Descending'}],'isDefaultSort':False}
     write(root/'definition'/'pages'/page/'visuals'/key/'visual.json',o)
+def textbox(root,page,p,name,x,y,w,h,subtitle):
+    k=id(p+page+name)
+    o={'$schema':S+'definition/visualContainer/2.5.0/schema.json','name':k,
+       'position':{'x':x,'y':y,'width':w,'height':h,'z':1000,'tabOrder':0},
+       'visual':{'visualType':'textbox','objects':{'general':[{'properties':{'paragraphs':[
+         {'textRuns':[{'value':name,'textStyle':{'fontSize':'23pt','fontWeight':'bold','color':'#142C43'}}]},
+         {'textRuns':[{'value':subtitle,'textStyle':{'fontSize':'10pt','color':'#536B7D'}}]}]}}]},
+        'visualContainerObjects':{'title':[{'properties':{'show':{'expr':{'Literal':{'Value':'false'}}}}}],
+         'background':[{'properties':{'show':{'expr':{'Literal':{'Value':'false'}}}}}]}}}
+    write(root/'definition'/'pages'/page/'visuals'/k/'visual.json',o)
 def build(p,c):
     folder=ROOT/p; schema=json.loads((folder/'schema.json').read_text()); rpt=folder/'report'; fact=c['fact']
     modelname='Enterprise'; model=rpt/(modelname+'.SemanticModel'); report=rpt/(modelname+'.Report')
@@ -128,21 +152,32 @@ def build(p,c):
     write(rpt/'Enterprise.pbip',{'version':'1.0','artifacts':[{'report':{'path':'Enterprise.Report'}}],'settings':{'enableAutoRecovery':True}})
     write(report/'definition.pbir',{'$schema':S+'definitionProperties/2.0.0/schema.json','version':'4.0','datasetReference':{'byPath':{'path':'../Enterprise.SemanticModel'}}})
     write(report/'definition'/'version.json',{'$schema':S+'definition/versionMetadata/1.0.0/schema.json','version':'2.0.0'})
-    write(report/'definition'/'report.json',{'$schema':S+'definition/report/3.0.0/schema.json','themeCollection':{'baseTheme':{'name':'CY24SU08','reportVersionAtImport':{'visual':'1.8.72','report':'2.0.72','page':'1.3.72'},'type':'SharedResources'}}})
+    theme_version={'visual':'1.8.72','report':'2.0.72','page':'1.3.72'}
+    themefile='PortfolioTheme.json'
+    write(folder/'theme.json',THEME)
+    write(report/'StaticResources'/'RegisteredResources'/themefile,THEME)
+    write(report/'definition'/'report.json',{'$schema':S+'definition/report/3.0.0/schema.json',
+       'themeCollection':{'baseTheme':{'name':'CY24SU08','reportVersionAtImport':theme_version,'type':'SharedResources'},
+       'customTheme':{'name':'PortfolioTheme','reportVersionAtImport':theme_version,'type':'RegisteredResources'}},
+       'resourcePackages':[{'name':'RegisteredResources','type':'RegisteredResources','items':[{'name':'PortfolioTheme','path':themefile,'type':'CustomTheme'}]}]})
     # These are generated pages only; rebuild deterministically without obsolete visuals.
     shutil.rmtree(report/'definition'/'pages',ignore_errors=True)
-    pages=[id(p+'executive'),id(p+'analysis')]
+    pages=[id(p+'executive'),id(p+'analysis'),id(p+'decision')]
     write(report/'definition'/'pages'/'pages.json',{'$schema':S+'definition/pagesMetadata/1.0.0/schema.json','pageOrder':pages,'activePageName':pages[0]})
+    enh=ADVANCED[p]
     for i,pg in enumerate(pages):
-        write(report/'definition'/'pages'/pg/'page.json',{'$schema':S+'definition/page/2.0.0/schema.json','name':pg,'displayName':c['title'] if i==0 else 'Drivers and exceptions','displayOption':'FitToPage','height':720,'width':1280})
-        if i==0:
-            for j,k in enumerate(c['cards']):visual(report,pg,p,k,20+j*415,15,400,125,'card',{'Values':projection(fact,k,'Measure')},k)
+        title=[c['title'],'Drivers and exceptions',enh['page']][i]
+        write(report/'definition'/'pages'/pg/'page.json',{'$schema':S+'definition/page/2.0.0/schema.json','name':pg,'displayName':title,'displayOption':'FitToPage','height':720,'width':1280})
+        textbox(report,pg,p,title,20,10,1240,76,enh['source'])
+        if i!=1:
+            for j,k in enumerate(c['cards'] if i==0 else enh['cards']):
+                visual(report,pg,p,k,20+j*415,95,400,120,'card',{'Values':projection(fact,k,'Measure')},k)
         else:
-            dim=next(x for x in c['links'] if x!='DimDate')
-            label=next(x for x in schema[dim] if not x.endswith('Key'))
-            visual(report,pg,p,'Slicer',20,10,1240,100,'slicer',{'Values':projection(dim,label,'Column')},'Filter by '+label)
-        for j,(typ,entity,col,measure,title) in enumerate(c['charts'][i*2:i*2+2]):
-            visual(report,pg,p,title,20+630*j,165 if i==0 else 125,610,530 if i==0 else 570,typ,{'Category':projection(entity,col,'Column'),'Y':projection(fact,measure,'Measure')},title)
+            for j,(dim,label) in enumerate(enh['slicers']):
+                visual(report,pg,p,'Slicer '+label,20+j*630,95,610,115,'slicer',{'Values':projection(dim,label,'Column')},'Filter by '+label)
+        charts=c['charts'][i*2:i*2+2] if i<2 else enh['charts']
+        for j,(typ,entity,col,measure,title) in enumerate(charts):
+            visual(report,pg,p,title,20+630*j,230,610,465,typ,{'Category':projection(entity,col,'Column'),'Y':projection(fact,measure,'Measure')},title)
     print(p, 'native project draft generated',flush=True)
 if __name__=='__main__':
     for p,c in CONFIG.items():build(p,c)

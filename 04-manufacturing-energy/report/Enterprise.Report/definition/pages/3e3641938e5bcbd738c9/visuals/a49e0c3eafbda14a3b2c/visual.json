@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "a49e0c3eafbda14a3b2c",
+  "position": {
+    "x": 650,
+    "y": 230,
+    "width": 610,
+    "height": 465,
+    "z": 1880,
+    "tabOrder": 1880
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEnergy"
+                    }
+                  },
+                  "Property": "Hour"
+                }
+              },
+              "queryRef": "FactEnergy.Hour",
+              "nativeQueryRef": "Hour"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEnergy"
+                    }
+                  },
+                  "Property": "Mean interval-average demand kW"
+                }
+              },
+              "queryRef": "FactEnergy.Mean interval-average demand kW",
+              "nativeQueryRef": "Mean interval-average demand kW"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactEnergy"
+                  }
+                },
+                "Property": "Hour"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average demand by hour'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -23,7 +23,7 @@ Fact table: `FactRequests`. The following lookup tables filter the fact in one d
 - DimReason[ReasonKey] (1) → FactRequests[ReasonKey] (*)
 - DimNeighborhood[NeighborhoodKey] (1) → FactRequests[NeighborhoodKey] (*)
 
-The [editable project](report/Enterprise.pbip) contains an executive view and a drivers/exceptions view with a total of 8 native visual definitions, including a slicer. [M queries](power-query/) and [DAX measures](dax/measures.dax) are supplied for review and remediation.
+The [editable project](report/Enterprise.pbip) contains an executive view, a drivers/exceptions view and a third decision page, with a total of 17 native visual containers, including two slicers and page headings. [M queries](power-query/) and [DAX measures](dax/measures.dax) are supplied for review and remediation.
 
 ## Initial snapshot reference KPIs
 
@@ -43,10 +43,14 @@ Ratios are stored as decimal fractions in [qa.json](qa.json). For financial benc
 
 Opened cohort only; does not include 2024 and earlier openings. Cutoff 2026-01-01 at midnight (source local timestamps). On-time rate excludes cases without target and open cases; overdue open shown separately. Elapsed hours not business-hours SLA. Closed date is recorded administrative closure, not proof of satisfaction. No addresses, photos or free text retained.
 
+## Independent reconciliation
+
+7 original KPI values matched the independent SQLite computation; 5 source-grain/value checks passed. 33 executable DAX tests are prepared across full and filtered scenarios. [Expected results](acceptance/expected.csv) · [DAX query](acceptance/reconcile.dax) · [SQL evidence](acceptance/reconciliation.json). Desktop execution pending.
+
 ## Acceptance
 
-1. Run the root instructions to download and normalize source data and prepare a local PBIP copy.
-2. Refresh, compare full-context measure values to qa.json, verify relationship cardinality and filter direction, check date sorting, and test the slicer/cross-filter behaviour.
+1. Run the [Windows acceptance guide](../WINDOWS-ACCEPTANCE.md) to download and normalize source data, reconcile SQL values, and prepare a local PBIP copy.
+2. Refresh, execute acceptance/reconcile.dax in DAX Query View, verify relationship cardinality and filter direction, check date sorting, and test the slicers/cross-filter behaviour.
 3. For high-cardinality categorical charts, apply and label a meaningful Top N filter; examine legibility.
 4. Capture Power BI Desktop screenshots, review accessibility and visual performance, and record the results before declaring the report complete.
 

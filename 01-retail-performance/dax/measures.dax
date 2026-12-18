@@ -6,3 +6,6 @@ Sales invoices = CALCULATE(DISTINCTCOUNT(FactSales[InvoiceID]),FactSales[IsCredi
 Net units = SUM(FactSales[Quantity])
 Credit or negative lines = CALCULATE(COUNTROWS(FactSales),FactSales[IsCreditOrNegative]=TRUE())
 Negative value rate = DIVIDE([Negative line value GBP],[Positive sales GBP])
+Average positive invoice GBP = DIVIDE([Positive sales GBP],[Sales invoices])
+Positive credit line value GBP = CALCULATE(SUM(FactSales[LineValueGBP]),FactSales[IsCreditOrNegative]=TRUE(),FactSales[LineValueGBP]>0)
+Top 10 SKU negative value GBP = VAR V=[Negative line value GBP] VAR R=RANKX(ALLSELECTED(DimProduct[SKU]),[Negative line value GBP],V,DESC,Dense) RETURN IF(ISINSCOPE(DimProduct[SKU]) && V>0 && R<=10,V,BLANK())

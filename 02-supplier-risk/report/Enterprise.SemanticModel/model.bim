@@ -297,6 +297,21 @@
             "name": "Supplier HHI (0-10000)",
             "expression": "VAR TotalValue=[Reported award value USD] RETURN 10000*SUMX(VALUES(DimSupplier[SupplierKey]),POWER(DIVIDE([Reported award value USD],TotalValue),2))",
             "formatString": "0.0"
+          },
+          {
+            "name": "Undisclosed award records",
+            "expression": "[Award records]-[Value disclosed records]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Undisclosed award share",
+            "expression": "DIVIDE([Undisclosed award records],[Award records])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Mean disclosed award USD",
+            "expression": "DIVIDE([Reported award value USD],[Value disclosed records])",
+            "formatString": "$#,0"
           }
         ]
       }

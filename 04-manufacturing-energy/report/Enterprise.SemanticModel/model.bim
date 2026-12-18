@@ -217,6 +217,21 @@
             "name": "Low PF interval share",
             "expression": "DIVIDE([Intervals with lagging PF below 90%],[Interval count])",
             "formatString": "0.0%"
+          },
+          {
+            "name": "Interval load factor",
+            "expression": "DIVIDE([Mean interval-average demand kW],[Peak interval-average demand kW])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Off-hours energy kWh",
+            "expression": "CALCULATE([Energy kWh],KEEPFILTERS(FILTER(ALL(FactEnergy[Hour]),FactEnergy[Hour]<6 || FactEnergy[Hour]>=22)))",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Off-hours energy share",
+            "expression": "DIVIDE([Off-hours energy kWh],[Energy kWh])",
+            "formatString": "0.0%"
           }
         ]
       }

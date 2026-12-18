@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "60ac7779d670e5a011d4",
+  "position": {
+    "x": 20,
+    "y": 230,
+    "width": 610,
+    "height": 465,
+    "z": 1250,
+    "tabOrder": 1250
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimPriorOutcome"
+                    }
+                  },
+                  "Property": "PriorOutcome"
+                }
+              },
+              "queryRef": "DimPriorOutcome.PriorOutcome",
+              "nativeQueryRef": "PriorOutcome"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCampaign"
+                    }
+                  },
+                  "Property": "Record conversion rate"
+                }
+              },
+              "queryRef": "FactCampaign.Record conversion rate",
+              "nativeQueryRef": "Record conversion rate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactCampaign"
+                  }
+                },
+                "Property": "Record conversion rate"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Conversion by prior campaign outcome'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

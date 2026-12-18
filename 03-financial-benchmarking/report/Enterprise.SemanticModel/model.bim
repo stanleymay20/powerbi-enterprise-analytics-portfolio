@@ -230,23 +230,38 @@
           },
           {
             "name": "FY ending 2026 revenue USD",
-            "expression": "CALCULATE([Revenue USD],FactFinancials[YearEnd]=2026)",
+            "expression": "CALCULATE([Revenue USD],KEEPFILTERS(FactFinancials[YearEnd]=2026))",
             "formatString": "$#,0"
           },
           {
             "name": "FY ending 2026 operating income USD",
-            "expression": "CALCULATE([Operating income USD],FactFinancials[YearEnd]=2026)",
+            "expression": "CALCULATE([Operating income USD],KEEPFILTERS(FactFinancials[YearEnd]=2026))",
             "formatString": "$#,0"
           },
           {
             "name": "FY ending 2026 operating margin",
-            "expression": "CALCULATE([Operating margin],FactFinancials[YearEnd]=2026)",
+            "expression": "CALCULATE([Operating margin],KEEPFILTERS(FactFinancials[YearEnd]=2026))",
             "formatString": "0.0%"
           },
           {
             "name": "FY ending 2026 operating cash flow USD",
-            "expression": "CALCULATE([Operating cash flow USD],FactFinancials[YearEnd]=2026)",
+            "expression": "CALCULATE([Operating cash flow USD],KEEPFILTERS(FactFinancials[YearEnd]=2026))",
             "formatString": "$#,0"
+          },
+          {
+            "name": "Operating cash flow margin",
+            "expression": "DIVIDE([Operating cash flow USD],[Revenue USD])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "FY ending 2026 OCF margin",
+            "expression": "CALCULATE([Operating cash flow margin],KEEPFILTERS(FactFinancials[YearEnd]=2026))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "FY ending 2026 vs 2025 margin delta pp",
+            "expression": "VAR M26=CALCULATE([Operating margin],REMOVEFILTERS(DimDate),FactFinancials[YearEnd]=2026) VAR M25=CALCULATE([Operating margin],REMOVEFILTERS(DimDate),FactFinancials[YearEnd]=2025) RETURN (M26-M25)*100",
+            "formatString": "0.00 \"pp\""
           }
         ]
       }

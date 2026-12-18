@@ -1,0 +1,25 @@
+Scenario,Measure,Expected,Tolerance,DesktopStatus
+All records,Contact records,41188,1e-06,PENDING
+All records,Term deposit subscriptions,4640,1e-06,PENDING
+All records,Record conversion rate,0.112654171117801,1e-06,PENDING
+All records,Avg reported campaign contacts,2.56759250267068,1e-06,PENDING
+All records,Avg last call seconds,258.285010197145,1e-06,PENDING
+All records,Unconverted records,36548,1e-06,PENDING
+All records,Contact records per subscription,8.87672413793103,1e-06,PENDING
+All records,Contact volume share,1,1e-06,PENDING
+Cellular,Contact records,26144,1e-06,PENDING
+Cellular,Term deposit subscriptions,3853,1e-06,PENDING
+Cellular,Record conversion rate,0.147376070991432,1e-06,PENDING
+Cellular,Avg reported campaign contacts,2.40502600979192,1e-06,PENDING
+Cellular,Avg last call seconds,263.527845777234,1e-06,PENDING
+Cellular,Unconverted records,22291,1e-06,PENDING
+Cellular,Contact records per subscription,6.78536205554114,1e-06,PENDING
+Cellular,Contact volume share,0.634747984849956,1e-06,PENDING
+Previously successful,Contact records,1373,1e-06,PENDING
+Previously successful,Term deposit subscriptions,894,1e-06,PENDING
+Previously successful,Record conversion rate,0.651128914785142,1e-06,PENDING
+Previously successful,Avg reported campaign contacts,1.80844865258558,1e-06,PENDING
+Previously successful,Avg last call seconds,320.941733430444,1e-06,PENDING
+Previously successful,Unconverted records,479,1e-06,PENDING
+Previously successful,Contact records per subscription,1.53579418344519,1e-06,PENDING
+Previously successful,Contact volume share,1,1e-06,PENDING

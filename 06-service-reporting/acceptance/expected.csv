@@ -1,0 +1,34 @@
+Scenario,Measure,Expected,Tolerance,DesktopStatus
+All records,Requests opened in 2025,276093,2.76093e-06,PENDING
+All records,Closed by 2025 year end,201773,2.01773e-06,PENDING
+All records,Backlog at 2025 year end,74320,1e-06,PENDING
+All records,Closed cases with target,183639,1.83639e-06,PENDING
+All records,On-time closure rate (closed with target),0.891662446430225,1e-06,PENDING
+All records,Elapsed median resolution hours,6.11442888888889,1e-06,PENDING
+All records,Overdue open at year end,66053,1e-06,PENDING
+All records,Cohort closure rate,0.730815341207492,1e-06,PENDING
+All records,Target coverage rate,0.918534696642074,1e-06,PENDING
+All records,Overdue backlog share,0.888764800861141,1e-06,PENDING
+All records,Backlog as of selected date,74320,1e-06,PENDING
+2025 June openings,Requests opened in 2025,25047,1e-06,PENDING
+2025 June openings,Closed by 2025 year end,18351,1e-06,PENDING
+2025 June openings,Backlog at 2025 year end,6696,1e-06,PENDING
+2025 June openings,Closed cases with target,16490,1e-06,PENDING
+2025 June openings,On-time closure rate (closed with target),0.891934505761067,1e-06,PENDING
+2025 June openings,Elapsed median resolution hours,6.95962583333333,1e-06,PENDING
+2025 June openings,Overdue open at year end,6127,1e-06,PENDING
+2025 June openings,Cohort closure rate,0.732662594322673,1e-06,PENDING
+2025 June openings,Target coverage rate,0.912724078731984,1e-06,PENDING
+2025 June openings,Overdue backlog share,0.915023894862604,1e-06,PENDING
+2025 June openings,Backlog as of selected date,38507,1e-06,PENDING
+PWD,Requests opened in 2025,132096,1.32096e-06,PENDING
+PWD,Closed by 2025 year end,123501,1.23501e-06,PENDING
+PWD,Backlog at 2025 year end,8595,1e-06,PENDING
+PWD,Closed cases with target,122084,1.22084e-06,PENDING
+PWD,On-time closure rate (closed with target),0.922078241210969,1e-06,PENDING
+PWD,Elapsed median resolution hours,3.92090194444444,1e-06,PENDING
+PWD,Overdue open at year end,7696,1e-06,PENDING
+PWD,Cohort closure rate,0.934933684593023,1e-06,PENDING
+PWD,Target coverage rate,0.984829215116279,1e-06,PENDING
+PWD,Overdue backlog share,0.895404304828389,1e-06,PENDING
+PWD,Backlog as of selected date,8595,1e-06,PENDING

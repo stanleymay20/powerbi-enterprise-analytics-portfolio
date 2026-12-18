@@ -1,0 +1,28 @@
+Scenario,Measure,Expected,Tolerance,DesktopStatus
+All records,Energy kWh,959636.71,9.5963671e-06,PENDING
+All records,Peak interval-average demand kW,628.72,1e-06,PENDING
+All records,Mean interval-average demand kW,109.547569634703,1e-06,PENDING
+All records,Intervals with lagging PF below 90%,19207,1e-06,PENDING
+All records,Interval count,35040,1e-06,PENDING
+All records,Low PF interval share,0.54814497716895,1e-06,PENDING
+All records,Interval load factor,0.174239040645602,1e-06,PENDING
+All records,Off-hours energy kWh,68169.94,1e-06,PENDING
+All records,Off-hours energy share,0.071037236580914,1e-06,PENDING
+Light load,Energy kWh,155892.81,1.5589281e-06,PENDING
+Light load,Peak interval-average demand kW,561.16,1e-06,PENDING
+Light load,Mean interval-average demand kW,34.5048273572377,1e-06,PENDING
+Light load,Intervals with lagging PF below 90%,14332,1e-06,PENDING
+Light load,Interval count,18072,1e-06,PENDING
+Light load,Low PF interval share,0.793050022133687,1e-06,PENDING
+Light load,Interval load factor,0.0614883943211165,1e-06,PENDING
+Light load,Off-hours energy kWh,56728.34,1e-06,PENDING
+Light load,Off-hours energy share,0.363893241772985,1e-06,PENDING
+Weekend,Energy kWh,117337.14,1.1733714e-06,PENDING
+Weekend,Peak interval-average demand kW,533.68,1e-06,PENDING
+Weekend,Mean interval-average demand kW,47.0053640460691,1e-06,PENDING
+Weekend,Intervals with lagging PF below 90%,4483,1e-06,PENDING
+Weekend,Interval count,9985,1e-06,PENDING
+Weekend,Low PF interval share,0.448973460190285,1e-06,PENDING
+Weekend,Interval load factor,0.0880778070118219,1e-06,PENDING
+Weekend,Off-hours energy kWh,16598.38,1e-06,PENDING
+Weekend,Off-hours energy share,0.14145887653304,1e-06,PENDING

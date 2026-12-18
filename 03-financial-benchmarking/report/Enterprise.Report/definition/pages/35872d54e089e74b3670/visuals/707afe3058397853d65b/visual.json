@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "707afe3058397853d65b",
+  "position": {
+    "x": 435,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1530,
+    "tabOrder": 1530
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactFinancials"
+                    }
+                  },
+                  "Property": "FY ending 2026 vs 2025 margin delta pp"
+                }
+              },
+              "queryRef": "FactFinancials.FY ending 2026 vs 2025 margin delta pp",
+              "nativeQueryRef": "FY ending 2026 vs 2025 margin delta pp"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY ending 2026 vs 2025 margin delta pp'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

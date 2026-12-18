@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "4f403c7925c88f5673f5",
+  "position": {
+    "x": 435,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1530,
+    "tabOrder": 1530
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCampaign"
+                    }
+                  },
+                  "Property": "Term deposit subscriptions"
+                }
+              },
+              "queryRef": "FactCampaign.Term deposit subscriptions",
+              "nativeQueryRef": "Term deposit subscriptions"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Term deposit subscriptions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -7,3 +7,6 @@ On-time closure rate (closed with target) = DIVIDE(SUM(FactRequests[MetTargetByC
 Elapsed median resolution hours = MEDIAN(FactRequests[ResolutionHours])
 Overdue open at year end = SUM(FactRequests[OverdueOpenAtCutoff])
 Backlog as of selected date = VAR Cut=MAX(DimDate[Date])+1 RETURN COUNTROWS(FILTER(CALCULATETABLE(FactRequests,REMOVEFILTERS(DimDate)),FactRequests[OpenedAt]<Cut && (ISBLANK(FactRequests[ClosedAt]) || FactRequests[ClosedAt]>=Cut)))
+Cohort closure rate = DIVIDE([Closed by 2025 year end],[Requests opened in 2025])
+Target coverage rate = DIVIDE(SUM(FactRequests[HasTarget]),[Requests opened in 2025])
+Overdue backlog share = DIVIDE([Overdue open at year end],[Backlog at 2025 year end])

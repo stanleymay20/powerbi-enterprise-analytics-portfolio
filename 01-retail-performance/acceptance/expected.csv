@@ -1,0 +1,31 @@
+Scenario,Measure,Expected,Tolerance,DesktopStatus
+All records,Net invoiced value GBP,19434864.63,0.0001943486463,PENDING
+All records,Positive sales GBP,20961532.49,0.0002096153249,PENDING
+All records,Negative line value GBP,1527041.43,1.52704143e-05,PENDING
+All records,Sales invoices,40076,1e-06,PENDING
+All records,Net units,10929312,0.00010929312,PENDING
+All records,Credit or negative lines,19494,1e-06,PENDING
+All records,Negative value rate,0.0728497036525596,1e-06,PENDING
+All records,Average positive invoice GBP,523.04452764747,1e-06,PENDING
+All records,Positive credit line value GBP,373.57,1e-06,PENDING
+All records,Top 10 SKU negative value GBP,,0,PENDING
+UK customers,Net invoiced value GBP,16530197.96,0.0001653019796,PENDING
+UK customers,Positive sales GBP,17859915.7,0.000178599157,PENDING
+UK customers,Negative line value GBP,1330091.31,1.33009131e-05,PENDING
+UK customers,Sales invoices,36534,1e-06,PENDING
+UK customers,Net units,9014964,9.014964e-05,PENDING
+UK customers,Credit or negative lines,16650,1e-06,PENDING
+UK customers,Negative value rate,0.0744735491668642,1e-06,PENDING
+UK customers,Average positive invoice GBP,488.857384901735,1e-06,PENDING
+UK customers,Positive credit line value GBP,373.57,1e-06,PENDING
+UK customers,Top 10 SKU negative value GBP,,0,PENDING
+Jan 2011,Net invoiced value GBP,560000.26,5.6000026e-06,PENDING
+Jan 2011,Positive sales GBP,691364.56,6.9136456e-06,PENDING
+Jan 2011,Negative line value GBP,131364.3,1.313643e-06,PENDING
+Jan 2011,Sales invoices,1086,1e-06,PENDING
+Jan 2011,Net units,307940,3.0794e-06,PENDING
+Jan 2011,Credit or negative lines,701,1e-06,PENDING
+Jan 2011,Negative value rate,0.190007280674034,1e-06,PENDING
+Jan 2011,Average positive invoice GBP,636.61561694291,1e-06,PENDING
+Jan 2011,Positive credit line value GBP,,0,PENDING
+Jan 2011,Top 10 SKU negative value GBP,,0,PENDING

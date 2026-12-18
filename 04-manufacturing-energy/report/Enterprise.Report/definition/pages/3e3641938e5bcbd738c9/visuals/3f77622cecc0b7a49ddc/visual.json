@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "3f77622cecc0b7a49ddc",
+  "position": {
+    "x": 20,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1115,
+    "tabOrder": 1115
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEnergy"
+                    }
+                  },
+                  "Property": "Energy kWh"
+                }
+              },
+              "queryRef": "FactEnergy.Energy kWh",
+              "nativeQueryRef": "Energy kWh"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Energy kWh'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

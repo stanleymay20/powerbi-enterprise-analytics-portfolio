@@ -1,0 +1,12 @@
+{
+  "source_snapshot_retrieved": "2026-12-18",
+  "SQL_vs_initial_python_KPIs": 7,
+  "SQL_fact_grain_and_value_invariants": 5,
+  "DAX_test_cases_prepared": 33,
+  "scenarios": [
+    "All records",
+    "2025 June openings",
+    "PWD"
+  ],
+  "status": "SQL RECONCILED; DAX EXECUTION PENDING"
+}

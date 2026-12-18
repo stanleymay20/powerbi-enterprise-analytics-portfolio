@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "45c5ba0f340abbd7e9ba",
+  "position": {
+    "x": 435,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1530,
+    "tabOrder": 1530
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactFinancials"
+                    }
+                  },
+                  "Property": "FY ending 2026 operating margin"
+                }
+              },
+              "queryRef": "FactFinancials.FY ending 2026 operating margin",
+              "nativeQueryRef": "FY ending 2026 operating margin"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FY ending 2026 operating margin'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

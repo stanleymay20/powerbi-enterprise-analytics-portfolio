@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "5937450cd7289ee2c543",
+  "position": {
+    "x": 850,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1945,
+    "tabOrder": 1945
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRequests"
+                    }
+                  },
+                  "Property": "On-time closure rate (closed with target)"
+                }
+              },
+              "queryRef": "FactRequests.On-time closure rate (closed with target)",
+              "nativeQueryRef": "On-time closure rate (closed with target)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'On-time closure rate (closed with target)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

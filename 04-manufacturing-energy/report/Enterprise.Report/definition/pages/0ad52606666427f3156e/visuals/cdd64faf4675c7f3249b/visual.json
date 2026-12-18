@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "cdd64faf4675c7f3249b",
+  "position": {
+    "x": 20,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1115,
+    "tabOrder": 1115
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEnergy"
+                    }
+                  },
+                  "Property": "Interval load factor"
+                }
+              },
+              "queryRef": "FactEnergy.Interval load factor",
+              "nativeQueryRef": "Interval load factor"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Interval load factor'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

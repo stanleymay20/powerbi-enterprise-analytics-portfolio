@@ -1,0 +1,43 @@
+Scenario,Measure,Expected,Tolerance,DesktopStatus
+All records,Revenue USD,5276359000000,52.76359,PENDING
+All records,Operating income USD,210044000000,2.10044,PENDING
+All records,Net income USD,134060000000,1.3406,PENDING
+All records,Operating cash flow USD,285944000000,2.85944,PENDING
+All records,Operating margin,0.0398085118923864,1e-06,PENDING
+All records,Net margin,0.0254076722224549,1e-06,PENDING
+All records,FY ending 2026 revenue USD,965585000000,9.65585,PENDING
+All records,FY ending 2026 operating income USD,36832000000,0.36832,PENDING
+All records,FY ending 2026 operating margin,0.0381447516272519,1e-06,PENDING
+All records,FY ending 2026 operating cash flow USD,55438000000,0.55438,PENDING
+All records,Operating cash flow margin,0.0541934314931945,1e-06,PENDING
+All records,FY ending 2026 OCF margin,0.0574138993459923,1e-06,PENDING
+All records,FY ending 2026 vs 2025 margin delta pp,-0.332746221415165,1e-06,PENDING
+All records,Assets at latest FY USD,394111000000,3.94111,PENDING
+Walmart,Revenue USD,3785467000000,37.85467,PENDING
+Walmart,Operating income USD,155103000000,1.55103,PENDING
+Walmart,Net income USD,95703000000,0.95703,PENDING
+Walmart,Operating cash flow USD,202830000000,2.0283,PENDING
+Walmart,Operating margin,0.0409732801791694,1e-06,PENDING
+Walmart,Net margin,0.0252816891548652,1e-06,PENDING
+Walmart,FY ending 2026 revenue USD,713163000000,7.13163,PENDING
+Walmart,FY ending 2026 operating income USD,29825000000,0.29825,PENDING
+Walmart,FY ending 2026 operating margin,0.0418207338294331,1e-06,PENDING
+Walmart,FY ending 2026 operating cash flow USD,41565000000,0.41565,PENDING
+Walmart,Operating cash flow margin,0.0535812358158188,1e-06,PENDING
+Walmart,FY ending 2026 OCF margin,0.0582826086042041,1e-06,PENDING
+Walmart,FY ending 2026 vs 2025 margin delta pp,-0.127566330119386,1e-06,PENDING
+Walmart,Assets at latest FY USD,284668000000,2.84668,PENDING
+Target,Revenue USD,627444000000,6.27444,PENDING
+Target,Operating income USD,35723000000,0.35723,PENDING
+Target,Net income USD,26028000000,0.26028,PENDING
+Target,Operating cash flow USD,45718000000,0.45718,PENDING
+Target,Operating margin,0.0569341646425816,1e-06,PENDING
+Target,Net margin,0.0414825864937747,1e-06,PENDING
+Target,FY ending 2026 revenue USD,104780000000,1.0478,PENDING
+Target,FY ending 2026 operating income USD,5117000000,0.05117,PENDING
+Target,FY ending 2026 operating margin,0.048835655659477,1e-06,PENDING
+Target,FY ending 2026 operating cash flow USD,6562000000,0.06562,PENDING
+Target,Operating cash flow margin,0.0728638731105884,1e-06,PENDING
+Target,FY ending 2026 OCF margin,0.0626264554304257,1e-06,PENDING
+Target,FY ending 2026 vs 2025 margin delta pp,-0.339488691507774,1e-06,PENDING
+Target,Assets at latest FY USD,59490000000,0.5949,PENDING

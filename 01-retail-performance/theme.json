@@ -1,0 +1,41 @@
+{
+  "name": "Stanley | Enterprise Analytics",
+  "dataColors": [
+    "#087E8B",
+    "#185ABD",
+    "#E6A23C",
+    "#678095",
+    "#6E56CF",
+    "#BE4E54",
+    "#2B8C6A",
+    "#7795AD"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#142C43",
+  "tableAccent": "#087E8B",
+  "good": "#2B8C6A",
+  "neutral": "#E6A23C",
+  "bad": "#BE4E54",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#142C43"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#142C43"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#536B7D"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#142C43"
+    }
+  }
+}

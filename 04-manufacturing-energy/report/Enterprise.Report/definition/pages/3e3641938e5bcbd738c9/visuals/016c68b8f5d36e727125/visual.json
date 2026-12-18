@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "016c68b8f5d36e727125",
+  "position": {
+    "x": 435,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1530,
+    "tabOrder": 1530
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEnergy"
+                    }
+                  },
+                  "Property": "Peak interval-average demand kW"
+                }
+              },
+              "queryRef": "FactEnergy.Peak interval-average demand kW",
+              "nativeQueryRef": "Peak interval-average demand kW"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Peak interval-average demand kW'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

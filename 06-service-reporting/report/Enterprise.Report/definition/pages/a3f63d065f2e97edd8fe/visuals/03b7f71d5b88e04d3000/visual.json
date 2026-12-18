@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "03b7f71d5b88e04d3000",
+  "position": {
+    "x": 435,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1530,
+    "tabOrder": 1530
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRequests"
+                    }
+                  },
+                  "Property": "Overdue backlog share"
+                }
+              },
+              "queryRef": "FactRequests.Overdue backlog share",
+              "nativeQueryRef": "Overdue backlog share"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Overdue backlog share'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

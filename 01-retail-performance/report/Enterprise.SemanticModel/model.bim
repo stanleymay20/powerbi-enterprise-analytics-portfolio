@@ -272,6 +272,21 @@
             "name": "Negative value rate",
             "expression": "DIVIDE([Negative line value GBP],[Positive sales GBP])",
             "formatString": "0.0%"
+          },
+          {
+            "name": "Average positive invoice GBP",
+            "expression": "DIVIDE([Positive sales GBP],[Sales invoices])",
+            "formatString": "£#,0.00"
+          },
+          {
+            "name": "Positive credit line value GBP",
+            "expression": "CALCULATE(SUM(FactSales[LineValueGBP]),FactSales[IsCreditOrNegative]=TRUE(),FactSales[LineValueGBP]>0)",
+            "formatString": "£#,0.00"
+          },
+          {
+            "name": "Top 10 SKU negative value GBP",
+            "expression": "VAR V=[Negative line value GBP] VAR R=RANKX(ALLSELECTED(DimProduct[SKU]),[Negative line value GBP],V,DESC,Dense) RETURN IF(ISINSCOPE(DimProduct[SKU]) && V>0 && R<=10,V,BLANK())",
+            "formatString": "£#,0.00"
           }
         ]
       }

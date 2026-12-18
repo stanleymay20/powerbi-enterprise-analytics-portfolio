@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "df50421a03c15670d82c",
+  "position": {
+    "x": 850,
+    "y": 95,
+    "width": 400,
+    "height": 120,
+    "z": 1945,
+    "tabOrder": 1945
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEnergy"
+                    }
+                  },
+                  "Property": "Low PF interval share"
+                }
+              },
+              "queryRef": "FactEnergy.Low PF interval share",
+              "nativeQueryRef": "Low PF interval share"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Low PF interval share'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
