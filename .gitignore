@@ -1,0 +1,7 @@
+**/data/*.csv
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+*.pbix
+__pycache__/
+.env

@@ -1,0 +1,10 @@
+// Create each line as an individual measure in Power BI Desktop.
+Ending MRR = VAR PeriodMonth = DATE(YEAR(MAX(DimDate[Date])), MONTH(MAX(DimDate[Date])), 1) RETURN CALCULATE(SUM(FactSubscriptions[EndingMRR]), REMOVEFILTERS(DimDate), DimDate[Date] = PeriodMonth)
+Active Customers = VAR PeriodMonth = DATE(YEAR(MAX(DimDate[Date])), MONTH(MAX(DimDate[Date])), 1) RETURN CALCULATE(SUM(FactSubscriptions[EndingCustomer]), REMOVEFILTERS(DimDate), DimDate[Date] = PeriodMonth)
+New MRR = SUM(FactSubscriptions[NewMRR])
+Expansion MRR = SUM(FactSubscriptions[ExpansionMRR])
+Contraction MRR = SUM(FactSubscriptions[ContractionMRR])
+Churned MRR = SUM(FactSubscriptions[ChurnedMRR])
+Monthly NRR % = IF(HASONEVALUE(DimDate[YearMonth]), DIVIDE(SUM(FactSubscriptions[StartingMRR]) + [Expansion MRR] - [Contraction MRR] - [Churned MRR], SUM(FactSubscriptions[StartingMRR])))
+Monthly Logo Churn % = IF(HASONEVALUE(DimDate[YearMonth]), DIVIDE(SUM(FactSubscriptions[Churned]), SUM(FactSubscriptions[StartingCustomer])))
+Cohort Retention % = VAR Period = DATE(YEAR(MAX(DimDate[Date])),MONTH(MAX(DimDate[Date])),1) VAR Cohort = SELECTEDVALUE(DimCustomer[CohortDate]) RETURN IF(NOT ISBLANK(Cohort) && Period >= Cohort, DIVIDE([Active Customers], CALCULATE(COUNTROWS(DimCustomer),REMOVEFILTERS(DimPlan))))

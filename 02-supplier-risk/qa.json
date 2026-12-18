@@ -1,0 +1,14 @@
+{
+  "data_contract": "PASS",
+  "fact_rows": 22000,
+  "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
+  "reference_metrics": {
+    "Committed Spend": 230655395.77,
+    "PO Lines": 22000,
+    "Received Lines": 21092.0,
+    "OTIF % (Received)": 0.5261236487767874,
+    "Open Lines": 908.0,
+    "Overdue Open Lines": 601
+  },
+  "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+}

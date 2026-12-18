@@ -1,0 +1,9 @@
+// Create each line as an individual measure in Power BI Desktop.
+Net Sales = SUM(FactSales[NetSales])
+COGS = SUM(FactSales[COGS])
+Gross Profit = [Net Sales] - [COGS]
+Gross Margin % = DIVIDE([Gross Profit], [Net Sales])
+Net Units = SUM(FactSales[Units])
+Return Lines % = DIVIDE(CALCULATE(COUNTROWS(FactSales), FactSales[Returned] = 1), COUNTROWS(FactSales))
+Sales LY = CALCULATE([Net Sales], SAMEPERIODLASTYEAR(DimDate[Date]))
+Sales YoY % = DIVIDE([Net Sales] - [Sales LY], [Sales LY])

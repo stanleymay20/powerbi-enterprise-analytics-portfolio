@@ -1,0 +1,13 @@
+{
+  "data_contract": "PASS",
+  "fact_rows": 40000,
+  "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
+  "reference_metrics": {
+    "Net Sales": 6457681.59,
+    "COGS": 4647859.66,
+    "Gross Profit": 1809821.93,
+    "Gross Margin %": 0.2802587747284703,
+    "Net Units": 243769.0
+  },
+  "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+}

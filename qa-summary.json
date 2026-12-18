@@ -1,0 +1,89 @@
+{
+  "01-retail-performance": {
+    "data_contract": "PASS",
+    "fact_rows": 40000,
+    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
+    "reference_metrics": {
+      "Net Sales": 6457681.59,
+      "COGS": 4647859.66,
+      "Gross Profit": 1809821.93,
+      "Gross Margin %": 0.2802587747284703,
+      "Net Units": 243769.0
+    },
+    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+  },
+  "02-supplier-risk": {
+    "data_contract": "PASS",
+    "fact_rows": 22000,
+    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
+    "reference_metrics": {
+      "Committed Spend": 230655395.77,
+      "PO Lines": 22000,
+      "Received Lines": 21092.0,
+      "OTIF % (Received)": 0.5261236487767874,
+      "Open Lines": 908.0,
+      "Overdue Open Lines": 601
+    },
+    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+  },
+  "03-financial-planning": {
+    "data_contract": "PASS",
+    "fact_rows": 5760,
+    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
+    "reference_metrics": {
+      "Revenue": 172155865.12,
+      "Operating Profit": 32963360.86,
+      "Budget Operating Profit": 31971448.31,
+      "Favorable Variance": 991912.55,
+      "Operating Margin %": 0.19147393460584758
+    },
+    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+  },
+  "04-manufacturing-oee": {
+    "data_contract": "PASS",
+    "fact_rows": 14294,
+    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
+    "reference_metrics": {
+      "Planned Minutes": 6861120.0,
+      "Downtime Minutes": 892682.0,
+      "Availability %": 0.8698926705843943,
+      "Performance %": 0.8182492638777517,
+      "Weighted Quality %": 0.9586003968327098,
+      "OEE %": 0.6823212536728698
+    },
+    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+  },
+  "05-customer-revenue": {
+    "data_contract": "PASS",
+    "fact_rows": 26760,
+    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
+    "reference_metrics": {
+      "Ending MRR": 198782.0,
+      "Active Customers": 1018.0,
+      "New MRR (all time)": 396500.0,
+      "Churned MRR (all time)": 195668.0,
+      "Monthly NRR % (Dec 2026)": 0.9671301657114499,
+      "Monthly Logo Churn % (Dec 2026)": 0.04143126177024482
+    },
+    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+  },
+  "06-service-reporting": {
+    "data_contract": "PASS",
+    "fact_rows": 30000,
+    "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
+    "reference_metrics": {
+      "Opened Tickets": 30000,
+      "Closed Tickets": 29925.0,
+      "Responded Tickets": 29986.0,
+      "Response SLA % (Responded)": 0.7216367638231175,
+      "Resolution SLA % (Closed)": 0.6847117794486216,
+      "Avg Resolution Hours": 70.5615873015873,
+      "Median Resolution Hours": 43.88,
+      "CSAT Average": 4.013972055888224,
+      "CSAT Responses": 12024,
+      "Reopen Rate %": 0.06315789473684211,
+      "Backlog EOD": 75.0
+    },
+    "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+  }
+}

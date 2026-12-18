@@ -1,0 +1,19 @@
+{
+  "data_contract": "PASS",
+  "fact_rows": 30000,
+  "filter_scope": "All dates and dimensions (December 2026 for explicitly labeled subscription monthly KPIs). Ratios are fractions.",
+  "reference_metrics": {
+    "Opened Tickets": 30000,
+    "Closed Tickets": 29925.0,
+    "Responded Tickets": 29986.0,
+    "Response SLA % (Responded)": 0.7216367638231175,
+    "Resolution SLA % (Closed)": 0.6847117794486216,
+    "Avg Resolution Hours": 70.5615873015873,
+    "Median Resolution Hours": 43.88,
+    "CSAT Average": 4.013972055888224,
+    "CSAT Responses": 12024,
+    "Reopen Rate %": 0.06315789473684211,
+    "Backlog EOD": 75.0
+  },
+  "desktop_verification": "PENDING \u2014 no claim that DAX or report visuals have been executed"
+}

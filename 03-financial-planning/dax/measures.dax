@@ -1,0 +1,9 @@
+// Create each line as an individual measure in Power BI Desktop.
+Revenue = CALCULATE(SUM(FactFinance[ActualEUR]), DimAccount[Class] = "Revenue")
+Cost of Sales = CALCULATE(SUM(FactFinance[ActualEUR]), DimAccount[Class] = "COGS")
+Operating Expenses = CALCULATE(SUM(FactFinance[ActualEUR]), DimAccount[Class] = "Opex")
+Gross Profit = [Revenue] - [Cost of Sales]
+Operating Profit = [Gross Profit] - [Operating Expenses]
+Operating Margin % = DIVIDE([Operating Profit], [Revenue])
+Budget Operating Profit = SUMX(FactFinance, IF(RELATED(DimAccount[Class]) = "Revenue", FactFinance[BudgetEUR], -FactFinance[BudgetEUR]))
+Favorable Variance = SUMX(FactFinance, IF(RELATED(DimAccount[Class]) = "Revenue", FactFinance[ActualEUR] - FactFinance[BudgetEUR], FactFinance[BudgetEUR] - FactFinance[ActualEUR]))

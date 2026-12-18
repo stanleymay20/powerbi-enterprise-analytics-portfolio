@@ -1,0 +1,74 @@
+{
+  "01-retail-performance": {
+    "fact": "FactSales",
+    "key": "LineKey",
+    "dims": [
+      "DimStore",
+      "DimProduct"
+    ],
+    "keys": [
+      "StoreKey",
+      "ProductKey"
+    ]
+  },
+  "02-supplier-risk": {
+    "fact": "FactPurchaseOrders",
+    "key": "POKey",
+    "dims": [
+      "DimSupplier",
+      "DimItem"
+    ],
+    "keys": [
+      "SupplierKey",
+      "ItemKey"
+    ]
+  },
+  "03-financial-planning": {
+    "fact": "FactFinance",
+    "key": "EntryKey",
+    "dims": [
+      "DimCostCenter",
+      "DimAccount"
+    ],
+    "keys": [
+      "CostCenterKey",
+      "AccountKey"
+    ]
+  },
+  "04-manufacturing-oee": {
+    "fact": "FactProduction",
+    "key": "ShiftLogKey",
+    "dims": [
+      "DimMachine",
+      "DimShift"
+    ],
+    "keys": [
+      "MachineKey",
+      "ShiftKey"
+    ]
+  },
+  "05-customer-revenue": {
+    "fact": "FactSubscriptions",
+    "key": "CustomerMonthKey",
+    "dims": [
+      "DimCustomer",
+      "DimPlan"
+    ],
+    "keys": [
+      "CustomerKey",
+      "PlanKey"
+    ]
+  },
+  "06-service-reporting": {
+    "fact": "FactTickets",
+    "key": "TicketKey",
+    "dims": [
+      "DimTeam",
+      "DimPriority"
+    ],
+    "keys": [
+      "TeamKey",
+      "PriorityKey"
+    ]
+  }
+}
